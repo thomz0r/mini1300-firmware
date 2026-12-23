@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Mini1300 • Analyseur d’antenne • Manuel d’utilisation • firmware 2.4.6 (version de test)</title><link rel="stylesheet" href="manual-2.4.6.css" /></head><body>
+<header class="cover"><h1>Mini1300</h1><p class="sub">Analyseur d’antenne • Manuel d’utilisation</p><img src="img-2.4.6/menu.png" alt="Menu principal" /><p class="sub">firmware 2.4.6 (version de test)</p><p class="meta">STM32F746G-Discovery • Si5351 • 0,1–1 300 MHz</p></header>
+<nav class="toc"><h2>Sommaire</h2><ol><li><a href="#c1">Présentation et caractéristiques</a></li><li><a href="#c2">Première mesure</a></li><li><a href="#c3">Menu principal et aide</a></li><li><a href="#c4">Mesurer une antenne</a></li><li><a href="#c5">Câbles et défauts</a></li><li><a href="#c6">Transmission et gain</a></li><li><a href="#c7">Rechercher un signal et tester des composants</a></li><li><a href="#c8">Écouter et enregistrer</a></li><li><a href="#c9">Générer un signal et utiliser une balise</a></li><li><a href="#c10">Captures et fichiers microSD</a></li><li><a href="#c11">Réglages et contrôles</a></li><li><a href="#c12">Choisir et vérifier un étalonnage</a></li><li><a href="#c13">Ordinateur et réseau</a></li><li><a href="#c14">Mises à jour et retour en arrière</a></li><li><a href="#c15">Limites et dépannage</a></li><li><a href="#c16">Nouveautés et références</a></li></ol></nav>
+<section id="c1"><h2>1 · Présentation et caractéristiques</h2>
+<p>Le Mini1300 envoie un faible signal radio dans l’antenne et mesure ce qui revient. Le rapport d’ondes stationnaires (ROS) vaut 1 pour une adaptation parfaite à l’impédance choisie, généralement 50 Ω. Un bon ROS ne garantit pas que l’antenne rayonne bien.</p>
+<table><thead><tr><th>Caractéristique</th><th>Mini1300</th></tr></thead><tbody><tr><td>Plage de fréquences</td><td>0,1 à 1 300 MHz (valeur nominale). Vérifiez les limites réglées dans <b>Info</b>.</td></tr><tr><td>Grandeurs mesurées</td><td>ROS, résistance R, réactance X, module de l’impédance |Z|, perte de retour, inductance ou capacité équivalente et facteur de qualité Q.</td></tr><tr><td>Impédance de référence</td><td>50 Ω (<b>Reference Z0</b>).</td></tr><tr><td>Modes</td><td>Point unique, balayage, jeux de bandes, accord, câbles, transmission, recherche de signal, quartz, mesures L/C, audio, générateur et balises.</td></tr><tr><td>Connecteurs</td><td>ANT (N femelle) est la prise d’antenne. Dans la recherche de signal et l’étalonnage de fréquence, RF désigne ANT. VNA (SMA) est la seconde prise pour les essais de transmission. Vérifiez le câblage S2 selon la carte (chapitre 11).</td></tr><tr><td>Affichage</td><td>Écran tactile capacitif de 4,3 pouces, 480 × 272 pixels. Le double tampon évite le scintillement.</td></tr><tr><td>Alimentation et charge</td><td>USB ou batterie Li-ion interne. Chargeur USB de 5 V capable de fournir 1,5 A.</td></tr><tr><td>Stockage</td><td>Carte microSD indispensable pour les réglages, les étalonnages, l’aide et les mesures.</td></tr><tr><td>USB et réseau</td><td>FS (série), HS (fichiers), ST-Link (firmware), RJ45 (Ethernet).</td></tr><tr><td>Accessoires</td><td>Kit SMA avec court-circuit, charge et circuit ouvert. Prévoyez l’adaptateur adapté à ANT.</td></tr><tr><td>Électronique</td><td>STM32F746G-Discovery • Si5351</td></tr></tbody></table><p class="note">Ne branchez jamais d’émetteur sur une prise de mesure. Arrêtez les émissions à proximité avant de mesurer une antenne. Pour éliminer l’électricité statique, reliez brièvement à la masse l’âme du câble d’antenne débranché.</p>
+</section>
+<section id="c2"><h2>2 · Première mesure</h2>
+<ol><li>Insérez la microSD appareil éteint. Branchez un chargeur USB de 5 V pouvant fournir 1,5 A pour charger la batterie. L’analyseur démarre sur USB ou sur batterie. Attendez le menu principal.</li><li>Avant toute modification, copiez tout le dossier /aa sur ordinateur via <b>Settings</b> → <b>USB Transfer</b> (chapitre 10). Laissez chauffer 15 minutes.</li><li>Ouvrez <b>Settings</b> puis <b>Calibration</b>. Vérifiez la correction du câble. L’étalonnage OSL utilise trois étalons connus (circuit ouvert, court-circuit et charge). S’il manque ou ne correspond plus, suivez le chapitre 12.</li>
+<li>Montez une charge de 50 Ω à la place de l’antenne. Revenez par <b>Home</b>. Ouvrez <b>Single Freq.</b> puis <b>Freq</b>. Entrez votre fréquence de travail, par exemple 27,200 MHz en CB. Validez par <b>OK</b>.</li>
+<li>Vous devez lire environ 50 Ω pour R, zéro pour X et 1 pour le ROS. Si c’est le cas, remplacez la charge par l’antenne déchargée. Relevez le ROS. Cherchez son minimum avec <b>Sweep</b>.</li></ol>
+<p>R est la résistance en ohms. X est la réactance, la part due à la capacité ou à l’inductance. Le ROS indique la qualité de l’adaptation entre l’antenne et la ligne, avec 1 comme valeur idéale.</p></section>
+<section id="c3"><h2>3 · Menu principal et aide</h2>
+<h3 id="c3s1">Menu principal</h3>
+<p>Le point de départ de toutes les fonctions. Touchez une tuile pour l’ouvrir. Sur les écrans de mesure, le bouton bleu <b>Home</b> en bas à gauche ramène ici. <b>Back</b> remonte d’un cran (par exemple vers <b>Settings</b>).</p>
+<h4>Les trois lignes</h4>
+<ul><li><b>Measurement</b> : <b>Single Freq.</b>, <b>Sweep</b>, <b>Multi SWR</b>, <b>Tune SWR</b>, <b>S21 Gain</b>.</li>
+<li><b>Tools</b> : <b>Find Freq.</b>, <b>Quartz</b>, <b>TDR</b>, <b>L/C Meter</b>, <b>Audio DSP</b>.</li>
+<li><b>Setup / Signal Generator</b> : <b>Settings</b>, <b>Snapshots</b>, <b>Voice Keyer</b>, <b>RF Gen.</b>, <b>WSPR/FT8</b>.</li></ul>
+<h4>La barre du bas</h4>
+<ul><li>À gauche : le réseau (LAN et l’adresse IP, <b>DHCP...</b> pendant la connexion, ou <b>no cable</b>).</li>
+<li>Au centre : la date et l’heure.</li>
+<li>À droite : la tension et la charge de la batterie.</li></ul>
+<p>Les touches vertes lancent une mesure. Le violet sert à choisir une fréquence ou une bande. Le vert bleuté change l’affichage. L’orange sert à enregistrer ou rappeler des données. La maison bleue ramène au menu. Une seule barre regroupe les commandes en bas.</p>
+<h4>Installer l’aide</h4><ol><li>Avec Ethernet, choisissez <b>Settings</b> → <b>Update</b> → <b>Check now</b>. Hors ligne, utilisez <b>USB Transfer</b> ou un lecteur de carte pour décompresser help-fr.zip ou help-en.zip à la racine. Privilégiez les fichiers fournis avec le firmware de test.</li><li>Vérifiez la présence de /HELP/FR/INDEX.TXT ou /HELP/EN/INDEX.TXT. Choisissez la langue dans <b>Settings</b> → <b>Help</b>. Les commandes restent en anglais.</li></ol>
+<h4>Naviguer dans l’aide</h4>
+<div class="pair"><figure><img src="img-2.4.6/languages.png" alt="Deux langues d’aide sont installées." /><figcaption>Deux langues d’aide sont installées.</figcaption></figure><div><p>Touchez <b>?</b> près de <b>Home</b> ou <b>Back</b> pour ouvrir la page correspondante. <b>Close</b> vous ramène à l’écran précédent. Dans <b>Settings</b> &gt; <b>Help</b>, <b>Open help</b> ouvre le sommaire.</p></div></div>
+<ul><li>&lt; et &gt; tournent les pages quand une aide est longue.</li>
+</ul>
+</section>
+<section id="c4"><h2>4 · Mesurer une antenne</h2>
+<h3 id="c4s1">Single Freq. : mesure sur une fréquence</h3>
+<div class="pair"><figure><img src="img-2.4.6/single.png" alt="À 870 MHz, la charge est légèrement capacitive." /><figcaption>À 870 MHz, la charge est légèrement capacitive.</figcaption></figure><div><p>L’impédance Z exprime l’opposition au courant alternatif. R est sa partie résistive et X sa partie réactive.</p></div></div>
+<p>Affiche en continu, à une fréquence, le ROS, la résistance R et la réactance X, l’inductance ou la capacité équivalente, |Z| et les pertes du câble (MCL).</p>
+<p>L’abaque de Smith représente l’impédance par un point. Le centre correspond à l’adaptation. Interprétez MCL comme une estimation des pertes du câble uniquement si son extrémité réfléchit tout le signal.</p>
+<h4>Utilisation</h4>
+<ul><li>La rangée du haut décale la fréquence de ±10 kHz, ±100 kHz ou ±500 kHz.</li>
+<li><b>Freq</b> ouvre la fenêtre de choix de la fréquence.</li>
+<li>Toucher la zone des valeurs passe du schéma série au schéma parallèle.</li>
+<li><b>LC match</b> (ou toucher l’abaque) calcule les deux réseaux L-C qui ramènent l’impédance à 50 ohms.</li>
+<li>La petite courbe du bas trace le ROS sur ±500 kHz autour de la fréquence.</li>
+<li><b>Snapshot</b> enregistre l’écran sur la carte microSD.</li>
+<li><b>Cable</b> ouvre la page câble : facteur de vélocité et stubs.</li></ul>
+<h4>Lire le coin en haut à droite</h4>
+<ul><li><b>Signal OK</b> : le signal de mesure est bien reçu.</li>
+<li><b>OSL: A, OK</b> : l’étalonnage du jeu A est valide.</li>
+<li><b>HW cal: OK</b> : l’étalonnage matériel est présent.</li></ul>
+<h4>Conseils</h4>
+<ul><li>Une réactance X positive est inductive, négative capacitive.</li>
+<li>Pour une antenne, cherchez la fréquence où X passe par zéro : c’est la résonance.</li>
+<li>Au-delà de 200 à 300 MHz, l’appareil utilise des harmoniques : la mesure est moins précise.</li></ul>
+<h3 id="c4s2">Choix de la fréquence</h3>
+<div class="pair"><figure><img src="img-2.4.6/pad.png" alt="Le trait indique le chiffre à modifier." /><figcaption>Le trait indique le chiffre à modifier.</figcaption></figure><div><p>Vérifiez l’unité et la largeur du balayage avant de valider.</p></div></div>
+<ul><li>Tapez la fréquence avec le pavé. &lt; et &gt; déplacent le curseur dans le nombre.</li>
+<li>&lt;&lt; et &gt;&gt; changent la largeur du balayage.</li>
+<li>Les boutons 160 à 70cm choisissent une bande radioamateur.</li>
+<li>-10 M à +10 M décalent la fréquence.</li>
+<li><b>OK</b> valide, <b>Cancel</b> abandonne.</li></ul>
+<h3 id="c4s3">Sweep : balayage</h3>
+<div class="twins"><div class="pair"><figure><img src="img-2.4.6/sweep.png" alt="Le minimum vaut 1,32 à 111,250 MHz." /><figcaption>Le minimum vaut 1,32 à 111,250 MHz.</figcaption></figure><div><p>Lisez la largeur de bande dans le cadre. Ici le ROS reste inférieur à 2 sur 17,934 MHz. Resserrez le balayage sur un creux étroit. Plus la perte de retour en dB est élevée, meilleure est l’adaptation.</p></div></div>
+<div class="pair"><figure><img src="img-2.4.6/ref.png" alt="La courbe grise correspond au balayage précédent." /><figcaption>La courbe grise correspond au balayage précédent.</figcaption></figure><div><ol><li>Lancez <b>Scan</b>. Touchez <b>Ref</b>. Réglez l’antenne sans changer la plage.</li>
+<li>Relancez <b>Scan</b>. Comparez la position et la profondeur des deux creux.</li></ol></div></div>
+</div><p>Trace une grandeur sur une plage de fréquences : ROS, R et X, |Z|, pertes de retour ou abaque de Smith.</p>
+<h4>Utilisation</h4>
+<ul><li>Touchez le haut du graphique pour choisir la plage : une bande radioamateur, ou un centre et une largeur.</li>
+<li>Touchez le milieu du graphique pour changer de type de courbe.</li>
+<li>&lt; et &gt; déplacent le curseur. Ses valeurs sont affichées sous le graphique.</li>
+<li>Après chaque balayage, le curseur se place sur le ROS le plus bas (réglage <b>Cursor on min. SWR</b>, dans <b>Configuration</b> &gt; <b>Screen and sound</b>). En mode <b>Auto</b>, un curseur déplacé avec &lt; &gt; reste où vous l’avez mis jusqu’au prochain <b>Scan</b>.</li>
+<li><b>Z-</b> et <b>Z+</b> zooment en fréquence.</li>
+<li><b>Ref</b> (à gauche) fige la courbe en gris. Réglez, refaites un balayage et comparez. Touchez de nouveau <b>Ref</b> pour l’effacer. La courbe grise ne s’affiche que sur la même plage.</li>
+</ul>
+<h4>Le bloc en haut à droite</h4>
+<ul><li>Le ROS le plus bas et sa fréquence, et Q, le facteur de qualité de l’antenne.</li>
+<li><b>SWR&lt;2</b> et <b>SWR&lt;1.5</b> : largeur de la bande où le ROS reste sous 2 (ou 1,5) autour du creux. « &gt; » veut dire que la courbe sort de l’écran avant : élargissez (<b>Z+</b>) pour lire toute la largeur.</li>
+<li>Q se déduit de la largeur à ROS 2 (ou 1,5) : Q élevé = bande étroite (antenne courte ou chargée), Q faible = large bande.</li></ul>
+<h4>Traits orange sur l’axe</h4>
+<p>De petits traits orange en haut et en bas du graphique montrent où le générateur change d’harmonique (limite du Si5351, puis 3 fois cette limite). Une petite marche de la courbe à cet endroit vient de l’analyseur, pas de l’antenne.</p>
+<h4>La barre du bas</h4>
+<ul><li><b>Scan</b> fait un balayage.</li>
+<li><b>Auto</b> balaie en continu (cadre rouge). Touchez <b>Auto</b> ou <b>Scan</b> pour arrêter.</li>
+<li><b>Type</b> change le type de courbe, comme le milieu du graphique.</li>
+<li><b>Log</b> / <b>LogLog</b> change l’échelle du ROS.</li>
+<li><b>Load</b> / <b>Store</b> : en <b>Load</b>, <b>M1</b>, <b>M2</b>, <b>M3</b> rappellent un balayage mémorisé. En <b>Store</b> (cadre rouge), ils mémorisent le balayage affiché.</li>
+<li><b>Snap</b> enregistre l’écran et le fichier de mesure (format <b>Touchstone .s1p</b>).</li></ul>
+<h4>Conseil</h4>
+<p>Pour régler une antenne, balayez la bande entière et repérez le creux du ROS : s’il est trop bas en fréquence, l’antenne est trop longue.</p>
+<h3 id="c4s4">Multi SWR : jeux de bandes</h3>
+<p>Contrôle le ROS sur des bandes entières à la fois : les bandes d’une antenne multibande, la CB, le PMR446, le LoRa...</p>
+<h4>Jeux de bandes</h4>
+<ul><li>Jeux intégrés : <b>HAM HF</b>, <b>HAM VHF / UHF</b>, <b>HAM LF / MF</b>, <b>CB 27 MHz</b>, <b>PMR / LPD</b>, <b>LoRa / ISM</b>, <b>Marine and Air</b>, <b>Broadcast RX</b>. Les bandes qui ne sont pas autorisées partout (4 m, CB 80 canaux, CB anglaise, 915 MHz) sont coupées au départ.</li>
+<li>Les jeux sont des fichiers texte sur la carte SD (/aa/multi/SET01.TXT ...), modifiables sur un ordinateur.</li><li><b>My sets</b> accepte dix jeux personnels de douze bandes chacun.</li></ul>
+<p>Lors de la création de /aa/multi, l’appareil tente de reprendre les anciens groupes personnalisés dans les cases libres. Repérez les noms terminés par (old). Vérifiez les fréquences de début et de fin avant utilisation.</p>
+<div class="pair"><figure><img src="img-2.4.6/list.png" alt="View: list affiche les deux extrêmes." /><figcaption><b>View: list</b> affiche les deux extrêmes.</figcaption></figure><div><ol><li>Ouvrez <b>Band sets</b>. Dans <b>Built-in</b>, choisissez un jeu intégré. Lancez la mesure avec <b>Load</b>. Touchez une ligne pour désactiver ou réactiver la bande.</li>
+<li>Alternez entre <b>View: list</b> et <b>View: curves</b>. Vérifiez les creux étroits avec <b>Sweep</b> car ils peuvent tomber entre deux des 21 points.</li></ol></div></div>
+<h4>L’écran</h4>
+<ul><li>Chaque ligne est une bande, de sa fréquence de début à sa fréquence de fin, mesurée sur 21 points.</li>
+<li>Grand chiffre : pire ROS de la bande. Étoiles : 5 jusqu’à 1,2, 4 jusqu’à 1,5, 3 jusqu’à 2, 2 jusqu’à 3, 1 au-delà de 3.</li>
+<li>Courbe : ROS sur toute la bande (trait = ROS 2). À droite : meilleur ROS et sa fréquence.</li>
+<li>View : courbes (5 bandes par page) ou liste (10 bandes par page). Le bouton de page est en haut à droite.</li></ul>
+<div class="pair"><figure><img src="img-2.4.6/sets.png" alt="My sets contient ici trois jeux personnels." /><figcaption><b>My sets</b> contient ici trois jeux personnels.</figcaption></figure><div><ol><li>Choisissez <b>Copy to mine</b> pour copier un jeu intégré ou <b>+ New set</b> dans <b>My sets</b>. Nommez le jeu (15 caractères au maximum).</li>
+<li>Pour un jeu existant, sélectionnez-le. Utilisez <b>Copy</b> pour le dupliquer ou <b>Delete</b> puis confirmez pour l’effacer.</li></ol></div></div>
+<div class="pair"><figure><img src="img-2.4.6/edit.png" alt="Deux bandes sont coupées et trois sont actives." /><figcaption>Deux bandes sont coupées et trois sont actives.</figcaption></figure><div><ol><li>Dans <b>Edit</b>, <b>Rename</b> change le nom du jeu. Utilisez <b>+ Add band</b> ou <b>+ From built-in</b>. Saisissez <b>Name</b> (nom, 10 caractères), <b>Start MHz</b> et <b>Stop MHz</b> (début et fin). Utilisez <b>On</b> ou <b>Off</b> pour conserver la ligne, <b>Del</b> pour la retirer.</li>
+<li>Choisissez <b>OSL: any</b> pour garder l’étalonnage en cours ou affectez un fichier au jeu. Touchez <b>Save</b> puis <b>Load</b>. Vérifiez que le fichier existe avant de vous fier au résultat.</li></ol></div></div>
+<h4>Contrôle enregistré</h4>
+<div class="pair"><figure><img src="img-2.4.6/reference.png" alt="La date et le pire ROS précédent figurent sous les étoiles." /><figcaption>La date et le pire ROS précédent figurent sous les étoiles.</figcaption></figure><div><ol><li>Réglez l’horloge. Attendez la fin des mesures voulues. Touchez <b>Save check</b> et confirmez. Vérifiez le message <b>Check saved</b>.</li>
+<li>Seules les bandes actives mesurées reçoivent de nouvelles valeurs. La date est commune au jeu. L’orange signale une hausse du pire ROS de plus de 0,1. Vérifiez les raccords avant de remplacer la référence.</li></ol></div></div>
+<p>La courbe grise représente le contrôle enregistré. Comparez-la à la courbe actuelle avant de la remplacer.</p><h3 id="c4s5">Tune SWR : réglage à l’oreille</h3>
+<div class="pair"><figure><img src="img-2.4.6/tune.png" alt="À 870 MHz, l’allongement proposé est d’environ 2,2 %." /><figcaption>À 870 MHz, l’allongement proposé est d’environ 2,2 %.</figcaption></figure><div><ol><li>Touchez <b>Set Frequency</b> et entrez la fréquence visée. Choisissez le sens de variation du son.</li>
+<li>Procédez par petites retouches. Vérifiez le creux avec <b>Sweep</b> avant de couper le fil. Le ROS minimal et la réactance nulle peuvent se produire à des fréquences différentes.</li></ol></div></div>
+<p>Pour régler une antenne ou une boîte d’accord sans regarder l’écran.</p>
+<h4>Utilisation</h4>
+<ul><li>Une barre suit le ROS, et un son est émis.</li>
+<li>Le bouton du son a trois états, touchez-le pour changer : <b>Sound Down</b> (plus le ROS est bas, plus le son est grave), <b>Sound Up</b> (plus le ROS est bas, plus le son est aigu, comme un détecteur de métaux), <b>Sound Off</b> (muet).</li>
+<li>Si le son est activé, la tonalité est continue par défaut. Touchez <b>SWR &gt; 2.0</b> ou <b>SWR &gt; 3.0</b> pour entendre le son uniquement au-dessus du seuil choisi. Touchez de nouveau la même touche pour supprimer le seuil.</li></ul>
+<h4>Raccourcir ou rallonger</h4>
+<p>Toutes les quelques secondes, l’analyseur fait un petit balayage de ±10 % autour de la fréquence et affiche en bas de l’écran :</p>
+<ul><li>la fréquence de résonance (là où le ROS est le plus bas) et son ROS </li>
+<li><b>SHORTEN</b> (raccourcir) si la résonance est sous la fréquence : l’antenne est trop longue </li>
+<li><b>LENGTHEN</b> (rallonger) si elle est au-dessus : l’antenne est trop courte </li>
+<li><b>On frequency</b> quand l’écart est sous 0,25 %.</li></ul>
+<p>Le pourcentage indique de combien changer la longueur du brin rayonnant (fréquence 1 % trop basse = environ 1 % trop long). Couper un peu, attendre la recherche suivante, et recommencer. « <b>Resonance below</b> / above » : la résonance est hors de la plage explorée, limitée par la bande de l’appareil. Le pourcentage au bord tient compte de cette limite. « <b>No clear dip</b> » apparaît sans conseil si le ROS minimum dépasse 8 ou si le ROS lissé varie de moins de 0,10.</p>
+<p>La recherche ne se fie pas au signe de X, qui dépend de la longueur du câble.</p>
+</section>
+<section id="c5"><h2>5 · Câbles et défauts</h2>
+<h3 id="c5s1">Câble et stubs</h3>
+<div class="pair"><figure><img src="img-2.4.6/cable.png" alt="Longueurs à 870 MHz pour un facteur de vélocité de 0,66." /><figcaption>Longueurs à 870 MHz pour un facteur de vélocité de 0,66.</figcaption></figure><div><p>Le facteur de vélocité est le rapport entre la vitesse dans le câble et celle dans le vide. Un stub est un tronçon de ligne utilisé pour l’accord ou le filtrage.</p></div></div>
+<p>Depuis <b>Single Freq.</b>, touchez <b>Cable</b>. Mesure le facteur de vélocité (VF) d’un coaxial et donne la longueur d’un stub 1/4 ou 1/2 onde.</p>
+<h4>Facteur de vélocité</h4>
+<ol><li>Coupez un morceau du coaxial, mesurez sa longueur, laissez l’autre bout ouvert (rien dessus).</li>
+<li>Branchez-le sur ANT et touchez <b>Measure VF</b>, puis tapez la longueur en cm.</li>
+<li>L’analyseur cherche la première fréquence où le câble fait 1/4 d’onde (|Z| le plus bas) et calcule le VF.</li>
+<li><b>Save VF</b> le garde : il sert alors ici, au <b>TDR</b> et pour la longueur de câble retirée des mesures. <b>Enter VF</b> tape une valeur de la fiche technique (66 % pour du PE plein, environ 80 % pour du mousse).</li></ol>
+<h4>Stubs</h4>
+<ul><li>Le bloc de droite donne, à la fréquence de <b>Single Freq.</b>, la longueur d’un stub 1/4 d’onde et 1/2 onde dans ce coaxial, et le 1/4 d’onde dans l’air.</li>
+<li><b>Frequency</b> la change.</li>
+<li><b>Check 1/4</b> ou <b>Check 1/2</b> : branchez le stub coupé, bout ouvert, et touchez le bouton. L’analyseur trouve sa résonance et dit combien couper, ou de combien il est trop court. Coupez peu à la fois.</li></ul>
+<h4>Bon à savoir</h4>
+<ul><li>Les mesures sont faites au plan d’étalonnage : la longueur de câble de <b>Kit and cable</b> n’est pas appliquée ici.</li>
+<li>Prévoyez une marge pour la coupe.</li>
+<li>Un stub 1/4 d’onde ouvert au bout est un court-circuit à sa fréquence. En court-circuit au bout, c’est un circuit ouvert.</li></ul>
+<p><b>Measure VF</b> accepte une longueur de 5 à 99 999 cm. <b>Enter VF</b> accepte de 1 à 100 %. Pour 0,66, tapez 66.</p>
+<div class="pair"><figure><img src="img-2.4.6/check.png" alt="Ce stub quart d’onde est trop court de 1,3 cm." /><figcaption>Ce stub quart d’onde est trop court de 1,3 cm.</figcaption></figure><div><p>Ne recoupez pas cet exemplaire. Repartez d’un morceau plus long. Si le creux est trop haut en fréquence, il faut allonger le stub.</p></div></div>
+<h3 id="c5s2">Longueur électrique et compensation</h3>
+<ol><li>Branchez un câble court à faibles pertes, ouvert au bout, dans <b>Single Freq.</b> Lisez <b>Line</b> en degrés si le rapport d’amplitude réfléchie dépasse 0,9. L’angle se répète tous les 180°.</li>
+<li>Pour mesurer à travers un câble supplémentaire, réglez son facteur de vélocité. Indiquez seulement la longueur ajoutée en cm dans <b>Settings</b> &gt; <b>Calibration</b> &gt; <b>Kit and cable</b> &gt; <b>Cable length</b>. Validez par <b>Save</b>. Laissez zéro si l’étalonnage OSL comprend déjà ce câble.</li></ol>
+<h3 id="c5s3">TDR : réflectométrie</h3>
+<p>Calcule la réponse d’un câble dans le temps : vous y lisez sa longueur et la position d’un défaut (court-circuit, coupure, connecteur abîmé). L’échelle de droite donne l’impédance rencontrée.</p>
+<h4>Utilisation</h4>
+<ol><li>Ouvrez <b>TDR</b>. Réglez <b>Chg.Vf</b> avant de mesurer. Choisissez une distance supérieure à la longueur du câble.</li>
+<li>Touchez <b>Scan</b>. Lisez la distance au curseur. Comparez-la à la longueur connue pour repérer un défaut avant l’extrémité.</li></ol>
+<ul><li>10m, 50m, 150m, 300m : longueur maximale analysée.</li>
+<li>Les flèches sur les bords du graphique déplacent le curseur.</li>
+<li><b>Variant</b> change l’affichage, <b>Save</b> enregistre l’écran.</li></ul>
+<h4>Lire la courbe</h4>
+<ul><li>Bout ouvert : la courbe monte vers les hautes impédances.</li>
+<li>Court-circuit : elle descend vers 0.</li>
+<li>Le curseur donne la distance jusqu’au défaut.</li></ul>
+<p>La courbe montre comment l’impédance évolue le long du câble. Pour tracer cette réponse à un échelon de tension, l’analyseur additionne les réflexions dans leur ordre d’arrivée. Pour <b>Line Z0</b>, laissez le bout ouvert. L’analyseur recherche le quart d’onde jusqu’à 150 MHz et estime l’impédance caractéristique à partir de la réactance à la moitié de cette fréquence. La longueur affichée dépend du facteur de vélocité saisi.</p></section>
+<section id="c6"><h2>6 · Transmission et gain</h2>
+<h3 id="c6s1">S21 Gain : mesure de transmission</h3>
+<p>Mesure le gain ou l’atténuation entre la prise ANT (émission) et la prise VNA (réception) : filtre, atténuateur, amplificateur. L’échelle est en dB.</p>
+<p class="note">Vérifiez d’abord le câblage des prises. Sur certaines cartes, S2 fournit le signal. Ne reliez jamais deux sorties actives. Le réglage <b>Att</b> corrige seulement l’affichage. Installez un vrai atténuateur avant la mise sous tension.</p>
+<h4>Utilisation</h4>
+<ol><li>Faites une fois l’étalonnage : <b>Settings</b> &gt; <b>Calibration</b> &gt; <b>|S21| Gain Calibration</b>, avec ANT et VNA reliées par un câble court.</li>
+<li>Placez l’élément à mesurer entre ANT et VNA.</li>
+<li><b>Freq</b> règle la plage, <b>Scan</b> mesure, <b>Auto</b> répète la mesure.</li>
+<li><b>Zoom -</b> et <b>Zoom +</b> changent l’échelle, <b>Snap</b> enregistre l’écran.</li></ol>
+<p>Avec la liaison directe, attendez environ 0 dB. Un filtre passif donne normalement une valeur négative. Une perte de 6 dB donne environ −6 dB.</p>
+<h4>Mesurer un amplificateur : le réglage d’atténuateur</h4>
+<p>Vérifiez la puissance admissible de votre carte. Si elle est inconnue, ne branchez pas d’amplificateur. Placez l’atténuateur entre l’amplificateur et l’entrée.</p>
+<ul><li>Touchez « <b>Att</b> » en haut de l’écran S21 et choisissez 0, 6, 10, 20, 30, 40 ou 60 dB (toute valeur de 0 à 60 dans <b>Settings</b> &gt; <b>Configuration</b> &gt; <b>Tools and files</b> &gt; <b>S21 attenuator</b>).</li>
+<li>L’analyseur la rajoute : l’écran affiche le vrai gain de l’amplificateur.</li>
+<li>« <b>Att</b> xx dB » s’affiche en haut de l’écran S21, et l’échelle en dB remonte d’autant.</li>
+<li>Remettez 0 dB quand il n’y a pas d’atténuateur, sinon les valeurs seront trop hautes.</li>
+</ul>
+</section>
+<section id="c7"><h2>7 · Rechercher un signal et tester des composants</h2>
+<h3 id="c7s1">Find Freq. : trouver une fréquence</h3>
+<div class="pair"><figure><img src="img-2.4.6/find.png" alt="Aucun signal dans la plage choisie." /><figcaption>Aucun signal dans la plage choisie.</figcaption></figure><div><ol><li>Branchez une petite antenne de réception. Pour un essai radio, gardez l’émetteur à plusieurs mètres. Ne le reliez jamais par câble.</li>
+<li>Pour le PMR446, touchez <b>Band set</b>, choisissez <b>PMR / LPD</b> puis <b>Search</b>. Lisez le canal et la fréquence.</li></ol></div></div>
+<p>L’analyseur fait récepteur : il trouve le plus fort signal sur sa prise RF et affiche sa fréquence, la bande ou le canal (CB, PMR446, LPD433...) et son niveau.</p>
+<h4>Trois recherches (à gauche, toucher = chercher)</h4>
+<ul><li><b>My range</b> explore la plage affichée. Dans <b>Set range</b>, indiquez le début ou le centre et la largeur de la plage, y compris en VHF et UHF.</li>
+<li><b>Band set</b> : toutes les bandes actives d’un jeu de <b>Multi SWR</b> (<b>PMR / LPD</b>, <b>HAM VHF / UHF</b>, CB, vos jeux...). Garde le signal le plus fort.</li>
+<li><b>All HF</b> : de 0,5 à 30 MHz.</li></ul>
+<h4>Boutons du bas</h4>
+<ul><li><b>Repeat</b> : recommence une seconde après chaque passage. Touchez de nouveau <b>Repeat</b> pour arrêter.</li>
+<li><b>Show spectrum</b> : dessine la plage en courbe, le pic est marqué. <b>Show number</b> revient au chiffre.</li>
+<li><b>Self-test</b> produit un signal interne à 3,5 MHz. Lancez <b>All HF</b> et vérifiez que le résultat est proche de 3,500 MHz. Désactivez ensuite le test.</li></ul>
+<div class="pair"><figure><img src="img-2.4.6/spectrum.png" alt="Le signal de test à 3,5 MHz apparaît à gauche du graphique." /><figcaption>Le signal de test à 3,5 MHz apparaît à gauche du graphique.</figcaption></figure><div><p>Sur une carte vierge, <b>My range</b> couvre 3,5 à 3,9 MHz. Les limites en Hz sont conservées dans /aa/findfreq.txt. <b>Band set</b> ignore les bandes désactivées, celles qui finissent sous 0,5 MHz et celles qui commencent au-dessus de la limite réglée. Pour un canal de moins de 20 kHz, la recherche couvre ±10 kHz autour du centre.</p></div></div>
+<h4>Limites</h4>
+<ul><li>Sous environ -40 dBm : <b>No signal found</b>.</li>
+<li>Le niveau n’est pas étalonné : pour comparer, pas pour mesurer.</li>
+<li>Au-dessus d’environ 200 MHz, l’analyseur est moins sensible et peut parfois afficher une fréquence fausse.</li>
+<li>Si tous les résultats sont décalés d’autant (par exemple deux canaux PMR), corrigez le quartz : <b>Settings</b> &gt; <b>Calibration</b> &gt; <b>Frequency calibration</b>. Tant qu’elle n’a jamais été faite, un rappel s’affiche une fois par allumage.</li></ul>
+<h3 id="c7s2">Quartz : paramètres d’un cristal</h3>
+<p>Mesure le schéma équivalent d’un quartz : fréquences série Fs et parallèle Fp, capacité motionnelle Cs, inductance Ls, résistance Rs, facteur de qualité Q et capacité parallèle C0.</p>
+<h4>Utilisation</h4>
+<ol><li><b>Set Frequency</b> : tapez la fréquence approximative du quartz.</li>
+<li><b>Calibrate OPEN</b> : support vide, l’appareil mesure la capacité parasite du montage.</li>
+<li>Insérez le quartz, puis <b>Start</b>.</li>
+<li>Touchez l’écran pour passer de la première mesure (±500 kHz) à la mesure fine.</li></ol>
+<h4>Conseil</h4>
+<p>Un montage court et toujours le même donne des mesures reproductibles. Refaites <b>Calibrate OPEN</b> si vous changez de support.</p>
+<p>Fs indique la résonance série et Fp la résonance parallèle. L’analyseur estime chaque passage de la réactance par zéro entre les points mesurés. Si le balayage fin manque un passage, vérifiez le support et la fréquence centrale.</p>
+<h3 id="c7s3">L/C Meter : bobines et condensateurs</h3>
+<p>Mesure une bobine ou un condensateur branché sur la prise ou sur la sonde L/C, à une fréquence de test choisie dans la rangée du haut (0,1 à 25 MHz).</p>
+<h4>Étalonner la sonde (une fois)</h4>
+<ol><li>Court-circuit au bout de la sonde : <b>SET SHORT</b>.</li>
+<li>Résistance de 50 ohms : <b>SET LOAD</b>.</li>
+<li>Sonde en l’air : <b>SET OPEN</b>.</li>
+<li>Puis <b>Apply &amp; Save</b>. Vérifiez la mention <b>Probe cal: OK</b>.</li></ol>
+<h4>Mesurer</h4>
+<ul><li><b>Mode L/C</b> choisit inductance ou capacité.</li>
+<li><b>Probe Prior</b> et <b>Probe Next</b> choisissent la sonde : un jeu d’étalonnage par sonde.</li>
+<li><b>Snapshot</b> enregistre l’écran.</li></ul>
+<h4>Conseil</h4>
+<p>Choisissez une fréquence de test où la réactance du composant reste modérée (de quelques ohms à quelques centaines d’ohms) : la mesure y est la plus précise. E donne une indication de la qualité de la mesure.</p>
+</section>
+<section id="c8"><h2>8 · Écouter et enregistrer</h2>
+<h3 id="c8s1">Audio DSP</h3>
+<p>Filtre audio numérique pour la réception : le son qui entre sur la carte est filtré puis ressort sur la prise casque. Le spectre et la cascade s’affichent en haut.</p>
+<ol><li>Commencez par <b>Pass through</b> à faible volume. Pour le morse, choisissez <b>BPF(50Hz)</b>. Essayez <b>BPF(100Hz)</b> ou <b>BPF(150Hz)</b> si le signal dérive.</li>
+<li>Déplacez le centre du filtre jusqu’à entendre une tonalité nette. Conservez les réglages avec <b>Save Config</b>.</li></ol>
+<ul><li><b>User Filter</b> : filtre personnalisé.</li>
+<li><b>Fine Tune -1Hz</b> / <b>Fine Tune +1Hz</b> déplace le centre du filtre.</li>
+</ul>
+<p>Ouvrez <b>Audio DSP</b> et lancez l’écoute réseau sur l’ordinateur pour entendre le son filtré. Revenez au menu principal pour les mesures d’antenne à distance.</p>
+<h3 id="c8s2">Voice Keyer</h3>
+<p>Enregistreur de messages pour l’émission (appel CQ, concours) : quatorze emplacements, lecture avec commande du PTT et répétition automatique.</p>
+<p class="note">La commande PTT fait passer en émission. Essayez la lecture sans <b>PTT Control</b> ni répétition. Vérifiez les niveaux avant de brancher un poste.</p>
+<ol><li>Choisissez une case vide. Touchez <b>Record</b>, parlez puis touchez <b>STOP</b>.</li>
+<li>Touchez <b>Play</b>. Contrôlez le message au casque avant d’activer <b>PTT Control</b>.</li></ol>
+<ul><li><b>PTT Control</b> active la commande d’émission pendant la lecture.</li>
+<li><b>Repeat</b> et <b>Repeat Interval</b> règlent la répétition : touchez la barre pour changer l’intervalle.</li>
+<li><b>Record Vol</b> et <b>Play Vol</b> : touchez les barres pour régler les volumes.</li>
+<li><b>Save Config</b> enregistre les réglages.</li></ul>
+<h4>Câblage</h4>
+<p>L’entrée et la sortie audio sont les prises audio de la carte. Le PTT est la sortie PB4.</p>
+</section>
+<section id="c9"><h2>9 · Générer un signal et utiliser une balise</h2>
+<p class="note">Faites les essais sur une charge fictive adaptée. Pour émettre sur l’air, il faut une licence couvrant la bande et un filtre passe-bas pour supprimer les harmoniques. Vérifiez la fréquence et l’heure au préalable.</p>
+<h3 id="c9s1">RF Generator : générateur de signal</h3>
+<p>Transforme l’appareil en générateur (signal carré, riche en harmoniques).</p>
+<h4>Utilisation</h4>
+<ul><li>Les boutons de droite changent la fréquence de ±10 Hz à ±0,5 MHz.</li>
+<li><b>Frequency</b> ouvre le pavé pour taper la fréquence.</li>
+<li><b>AM</b> module le signal à 500 Hz, <b>FM</b> le décale de ±150 Hz. Toucher l’écran arrête la modulation.</li>
+<li>La partie gauche affiche les mesures brutes et la présence du signal.</li>
+<li><b>Home</b> arrête le générateur.</li></ul>
+<h4>Attention</h4>
+<p>Le signal est carré : filtrez-le avant de l’envoyer dans un récepteur sensible ou une antenne.</p>
+<h3 id="c9s2">WSPR / FT8 : balise</h3>
+<p>Émetteur de très faible puissance pour les modes numériques <b>WSPR</b>, <b>FT8</b>, <b>FT4</b> et <b>JT65</b>.</p>
+<h4>Utilisation</h4>
+<ul><li>Choisissez le mode en haut.</li>
+<li><b>Prior Band</b> et <b>Next Band</b> changent de bande. <b>AF -10Hz</b> / <b>AF +10Hz</b> règle la fréquence audio.</li>
+<li>Touchez <b>CALL SIGN</b>, <b>LOCATION</b> et dBm pour saisir l’indicatif, le locator et la puissance annoncée.</li>
+<li><b>Manual Send</b> émet une fois, <b>RTC Send</b> aux créneaux horaires, <b>Continuous TX</b> en boucle.</li>
+<li><b>Save Config</b> enregistre les réglages.</li></ul>
+<h4>À savoir</h4>
+<ul><li>Une heure exacte est indispensable : réglez-la dans <b>Settings</b> &gt; <b>Date/Time</b> (<b>Set by NTP</b>).</li>
+</ul>
+</section>
+<section id="c10"><h2>10 · Captures et fichiers microSD</h2>
+<h3 id="c10s1">Snapshots : captures d’écran</h3>
+<p>Liste les captures enregistrées sur la carte microSD.</p>
+<h4>Utilisation</h4>
+<ul><li>Touchez un nom, ou utilisez <b>Up</b> et <b>Down</b>, pour le choisir.</li>
+<li><b>Show</b> affiche la capture, <b>Delete</b> la supprime.</li>
+<li><b>Next Page</b> passe à la page suivante.</li>
+</ul>
+<h4>À savoir</h4>
+<p>Le format (BMP ou PNG) se règle dans <b>Configuration</b> (<b>Snapshot format</b>). Pour copier les captures sur un ordinateur : lecteur de carte ou <b>Settings</b> &gt; <b>USB Transfer</b>.</p>
+<table><tbody><tr><td>/aa/snapshot</td><td>Images et données de <b>Sweep</b>. Le fichier <b>Touchstone .s1p</b> contient la mesure de réflexion à tracer sur ordinateur.</td></tr>
+<tr><td>/aa/osl • /aa/oslbak</td><td>Fichiers OSL et sauvegardes. Copiez tout /aa pour conserver aussi les réglages.</td></tr>
+<tr><td>/aa/recplay</td><td>Messages vocaux. Gardez aussi /aa/recplay.bin.</td></tr>
+<tr><td>/aa/multi</td><td>SET01.TXT à SET10.TXT. Laissez l’appareil gérer STATE.TXT.</td></tr></tbody></table>
+<h3 id="c10s2">Modifier un jeu personnel</h3>
+<ol><li>Sauvegardez la carte. Ouvrez la copie d’un jeu dans un éditeur de texte brut. Utilisez un point décimal en MHz. Le dernier champ active (1) ou coupe (0) la bande.<pre>name=VHF
+osl=A
+band=2 m;144;146;1</pre>
+</li><li>Omettez osl=A si le jeu n’impose aucun fichier. Supprimez les lignes check= et ref= périmées après modification des bandes. Chaque ref= concerne la bande précédente et contient le pire ROS, le meilleur, sa fréquence et 21 mesures.</li>
+<li>Gardez le nom du fichier. Éjectez la carte proprement. Rechargez le jeu et vérifiez les deux limites.</li></ol>
+<h3 id="c10s3">USB Transfer</h3>
+<div class="pair"><figure><img src="img-2.4.6/usb.png" alt="Le cadre vert repère HS." /><figcaption>Le cadre vert repère HS.</figcaption></figure><div><p>Ouvrez <b>Settings</b> → <b>USB Transfer</b>. Les mesures sont suspendues pendant que l’ordinateur utilise la carte.</p></div></div>
+<ol><li>Le dessin montre les prises de la tranche avant du boîtier. Branchez un câble USB sur la prise USB HS (entourée en vert), pas sur FS ni sur ST-Link.</li>
+<li>Touchez <b>Start USB</b>. Tant que l’écran dit <b>Waiting for the computer</b>, vérifiez le câble et le port.</li>
+<li>Quand il dit <b>Connected</b>, le disque est sur l’ordinateur : copiez l’aide (dossier HELP), récupérez les captures et les fichiers .s1p, sauvegardez l’étalonnage (dossier aa).</li>
+<li>Éjectez d’abord le disque sur l’ordinateur, puis touchez <b>Done</b>.</li>
+<li>L’analyseur reprend sa carte SD et relit la configuration, l’étalonnage et l’aide. Pas de redémarrage.</li></ol>
+<h4>Les autres prises</h4>
+<ul><li>ST-Link (mini-USB) : mise à jour du firmware, avec pyOCD ou le flasheur web.</li>
+<li>USB FS : port série pour les logiciels de VNA (NanoVNA-Saver, logiciels AA-600), sans pilote. Il répond quand le menu principal est affiché.</li></ul>
+</section>
+<section id="c11"><h2>11 · Réglages et contrôles</h2>
+<h4>Menu des réglages</h4><div class="pair"><figure><img src="img-2.4.6/settings.png" alt="La tuile d’étalonnage indique le fichier actif." /><figcaption>La tuile d’étalonnage indique le fichier actif.</figcaption></figure><div><p>Utilisez <b>Configuration</b> pour les réglages courants et <b>Calibration</b> pour le kit, le câble et le matériel. <b>Device</b> regroupe <b>Date/Time</b>, <b>Battery</b> et <b>Update</b>. <b>Information</b> regroupe <b>Info</b>, <b>USB Transfer</b> et <b>Help</b>.</p></div></div>
+<h3 id="c11s1">Configuration</h3>
+<div class="pair"><figure><img src="img-2.4.6/config.png" alt="Une valeur différente du réglage d’usine apparaît en orange." /><figcaption>Une valeur différente du réglage d’usine apparaît en orange.</figcaption></figure><div><p><b>Screen and sound</b> règle le bip (<b>Beep</b>), le curseur au minimum et la veille (<b>Sleep after</b>). <b>Measurement</b> règle l’impédance de référence (<b>Reference Z0</b>), le moyennage, la saisie par début ou centre, la perte de retour et la vitesse de balayage. <b>Tools and files</b> règle la vitesse et l’atténuation S21, la vélocité en réflectométrie et les formats de fichiers.</p></div></div>
+<h4>Utilisation</h4>
+<ul><li>Chaque ligne dit à quoi sert le réglage. Les flèches &lt; et &gt; changent la valeur. Gardez le doigt sur une flèche pour aller plus vite.</li>
+<li>Sous la valeur, def. est la valeur d’usine. Une valeur modifiée s’affiche en orange.</li>
+<li><b>&lt; Page</b> et <b>Page &gt;</b> passent d’une page à l’autre : <b>Screen and sound</b> (<b>Beep</b> en premier), <b>Measurement</b>, <b>Tools and files</b>.</li>
+<li>La même fenêtre s’ouvre aussi depuis <b>Calibration</b> &gt; <b>Kit and cable</b> (une page : kit, câble, fichier) et depuis <b>Expert...</b> &gt; <b>Hardware values</b> (Si5351, pont, limites de bande, port série).</li></ul>
+<h4>Boutons</h4>
+<ul><li><b>Save</b> garde les changements. <b>Back</b> les oublie.</li>
+<li><b>Reset</b> remet les valeurs d’usine : de cette page, ou de tous les réglages. Les fichiers d’étalonnage, l’heure et l’étalonnage de la batterie sont gardés. Appuyez sur <b>Save</b> pour appliquer.</li>
+<li>Certaines valeurs matérielles redémarrent l’appareil à l’enregistrement.</li></ul>
+<p>Augmenter le nombre de mesures prend plus de temps. L’analyseur classe les résultats et repère la valeur du milieu (la médiane). Il écarte les valeurs trop éloignées, au-delà de trois écarts types estimés, puis calcule la moyenne des autres.</p><h3 id="c11s2">Date / Time</h3>
+<p>NTP est le service de mise à l’heure par réseau. Dans <b>Time zone</b>, réglez le décalage UTC par pas de 15 minutes (−12 à +14 heures) et dans <b>Summer</b>, choisissez <b>Europe</b>, <b>N. America</b> ou <b>none</b> avant la synchronisation. Le mode automatique réessaie en cas d’échec et se synchronise chaque jour.</p>
+<ul><li><b>Set by NTP</b> met l’appareil à l’heure par Internet (réseau branché).</li>
+<li><b>Set manually</b> ouvre le pavé pour taper la date et l’heure.</li>
+<li>La case du bas remet l’heure automatiquement par NTP quand le réseau est branché.</li>
+</ul>
+<p>Une heure exacte est indispensable pour <b>WSPR</b> et <b>FT8</b>.</p>
+<h3 id="c11s3">Battery : batterie</h3>
+<p>Règle l’affichage de la batterie dans la barre d’état.</p>
+<ul><li><b>Show battery voltage</b> : affichage <b>On</b> ou <b>Off</b>.</li>
+<li><b>Full battery</b> : tension affichée à 100 % (LiPo : 4,20 V). <b>Empty battery</b> : tension affichée à 0 % (LiPo : 3,30 V).</li>
+<li>Les flèches &lt; et &gt; changent une valeur. Gardez le doigt sur une flèche pour aller plus vite. def. est la valeur d’usine, une valeur modifiée est en orange.</li>
+<li>Pour étalonner la mesure : chargez complètement la batterie, puis touchez <b>Set as full</b>. La tension lue devient <b>Full battery</b>.</li>
+<li><b>Save</b> garde les changements, <b>Back</b> les oublie. <b>Reset</b> remet les valeurs d’usine (le facteur d’étalonnage est gardé).</li></ul>
+<h3 id="c11s4">Info</h3>
+<h4>Pages (Next page)</h4>
+<ul><li><b>Firmware</b> : version et commit (la source exacte du firmware). La date de compilation est dans le rapport enregistré.</li>
+<li><b>Hardware</b> : carte processeur (Discovery STM32F746), révision de la carte RF (saisie par vous, voir RF board), quartz du Si5351 réglé dans <b>Hardware values</b>, bande de fréquences, module d’horloge.</li>
+<li>SD card : taille, place libre, dossier /aa (réglages et étalonnages), pages d’aide.</li>
+<li><b>Calibration</b> : étalonnage matériel et ses deux copies (précédent, premier), fichier OSL utilisé avec son nom et sa date, S21.</li>
+<li><b>Status</b> : Ethernet et adresse, port série USB, source de l’heure, tension de la batterie, température du processeur, déblocages I2C, temps depuis l’allumage (en orange les 15 premières minutes : l’analyseur chauffe encore, attendez avant d’étalonner).</li></ul>
+<h4>Save to SD</h4>
+<p>Enregistrez le rapport dans INFO1300.TXT à la racine. Retirez les identifiants avant tout partage.</p>
+<h4>Lire les valeurs</h4>
+<ul><li>Orange ou rouge : à vérifier (pas d’étalonnage, autre matériel, carte RF non saisie...).</li>
+<li>Déblocages I2C : le bus du Si5351, du codec et de l’écran tactile s’est bloqué puis a été libéré. Quelques-uns sont sans gravité. Un nombre qui augmente sans cesse indique un mauvais contact ou une perturbation.</li>
+<li>Température CPU : celle de la puce, pas de la pièce. 40 à 60 °C est normal dans le boîtier.</li>
+<li><b>Battery</b> : la tension vue par l’analyseur. Alimenté par l’USB sans batterie, elle ne veut rien dire.</li></ul>
+<h4>RF board</h4>
+<p>L’analyseur ne peut pas lire la révision de sa carte RF : touchez RF board pour savoir comment la trouver et saisissez-la une fois. Elle est gardée dans /aa/rfboard.txt.</p>
+<h3 id="c11s5">Trouver la révision de la carte RF</h3>
+<p>Plusieurs cartes RF sont vendues sous le même nom et ne se comportent pas toutes pareil (quartz, second port, sens du S21). L’analyseur ne peut pas lire laquelle il a : regardez-la une fois et saisissez son marquage.</p>
+<h4>Ouvrir le boîtier</h4>
+<p>Éteignez et débranchez l’analyseur. La carte RF est la petite carte qui porte les prises RF, enfichée sur la carte Discovery STM32F746 (celle de l’écran).</p>
+<h4>1. Le marquage</h4>
+<p>Cherchez le nom imprimé sur la carte RF, dessus ou dessous, par exemple Mini1300-V11. Saisissez-le tel quel dans <b>Info</b> &gt; <b>RF board</b> &gt; <b>Enter</b>.</p>
+<h4>2. Le Si5351 et son quartz</h4>
+<ul><li>Repérez la puce Si5351 : une petite puce à 10 pattes près du quartz, souvent notée U4 sur la carte.</li>
+<li>À côté, le quartz (souvent Y1). Sa fréquence est écrite dessus, par exemple 27.000 ou 25.000.</li>
+<li>Elle doit être la même que <b>Calibration</b> &gt; <b>Expert...</b> &gt; <b>Hardware values</b> &gt; <b>Si5351 crystal</b>. Sinon, toutes les fréquences sont fausses.</li></ul>
+<h4>3. Le second coax (S2)</h4>
+<p>Certaines cartes ont un second câble coaxial ou une seconde prise (S2). Suivez-le des yeux : sur certaines cartes (vu sur une V11), il va, par un condensateur, à une sortie du Si5351. S2 est alors une source de signal : en S21, l’élément mesuré est alimenté par S2. Notez où il va.</p>
+</section>
+<section id="c12"><h2>12 · Choisir et vérifier un étalonnage</h2>
+<h3 id="c12s1">Calibration</h3>
+<div class="pair"><figure><img src="img-2.4.6/calibration.png" alt="La ligne orange demande de prolonger la chauffe." /><figcaption>La ligne orange demande de prolonger la chauffe.</figcaption></figure><div><p>Ouvrez <b>Settings</b> → <b>Calibration</b>. Laissez chauffer 15 minutes. Suivez le tableau dans l’ordre en sautant les opérations inutiles. Si vous modifiez les limites de bande, refaites tous les étalonnages.</p></div></div>
+<table><thead><tr><th>Étalonnage</th><th>Correction</th><th>Quand recommencer</th></tr></thead><tbody><tr><td><b>Frequency calibration</b></td><td>Écart de fréquence du Si5351</td><td>Décalage systématique sur des canaux connus ou changement de capacité de charge du quartz.</td></tr><tr><td><b>HW Calibration</b></td><td>Pont de mesure</td><td>En usage courant, uniquement sur carte neuve ou réparée.</td></tr><tr><td><b>OSL Calibration</b></td><td>Pont, raccords et câble jusqu’aux étalons</td><td>Changement de câble, d’adaptateur ou de correction matérielle, ou mauvais résultat sur charge connue.</td></tr><tr><td><b>|S21| Gain Calibration</b></td><td>Référence directe à 0 dB</td><td>Avant la première mesure de transmission et après étalonnage matériel.</td></tr></tbody></table><p>Chaque tuile montre son état. « <b>Not calibrated</b> » est en rouge. Sans étalonnage OSL, les écrans de mesure affichent d’abord un avertissement : <b>Go calibrate</b> ouvre ce menu, <b>OK, got it</b> mesure quand même.</p>
+<p>Une ligne orange sous les tuiles prévient quand les limites de bande ou l’étalonnage HW ont changé depuis le fichier OSL en service (refaites l’étalonnage OSL), ou quand l’analyseur est allumé depuis moins de 15 minutes (laissez-le chauffer d’abord : les valeurs dérivent pendant la chauffe).</p>
+<h4>Kit et câble</h4><div class="pair"><figure><img src="img-2.4.6/kit.png" alt="Ici le fichier A est actif et la longueur ajoutée est nulle." /><figcaption>Ici le fichier A est actif et la longueur ajoutée est nulle.</figcaption></figure><div><p>Dans <b>Kit and cable</b>, contrôlez les valeurs réelles du kit avant la mesure. Le court-circuit relie l’âme à la tresse. Le circuit ouvert les sépare. La charge intercale une résistance connue.</p></div></div>
+<h3 id="c12s2">Identify : reconnaître un étalon</h3>
+<p>Dit quel étalon est branché : <b>SHORT</b> (court-circuit), <b>OPEN</b> (ouvert) ou <b>LOAD 50 Ohm</b> (charge). Pratique quand les trois se ressemblent ou que leur marquage est effacé.</p>
+<h4>Comment faire</h4>
+<ul><li>Vissez un étalon sur ANT, ou au bout du câble avec lequel vous étalonnez.</li>
+<li>Le verdict et le dessin s’affichent tout seuls, et suivent quand vous changez d’étalon.</li>
+</ul>
+<h4>Ce qu’on lit</h4>
+<ul><li><b>SHORT</b> (rouge), <b>OPEN</b> (orange), <b>LOAD 50 Ohm</b> (vert).</li>
+<li>« LOAD, about ... Ohm » : une résistance, mais pas de 50 Ohm (ou l’étalonnage est faux).</li>
+<li>« <b>Not sure</b> » : ni un court-circuit ni un ouvert franc. Souvent un câble long ou un adaptateur sans étalonnage, ou rien de bien vissé.</li>
+<li>Le tableau : R, X et ROS à 3,6, 7,1 et 14,1 MHz. Une bonne charge lit environ 50 Ohm, X proche de 0, ROS proche de 1,0.</li>
+<li>La dernière ligne dit si les valeurs utilisent le fichier d’étalonnage OSL en service. Sans étalonnage elles sont approximatives, mais les trois étalons sont si différents que le verdict reste juste.</li></ul>
+<p>La longueur de câble réglée dans <b>Kit and cable</b> n’est pas appliquée ici : la lecture se fait au plan d’étalonnage.</p>
+<h3 id="c12s3">OSL Calibration</h3>
+<div class="pair"><figure><img src="img-2.4.6/osl.png" alt="Le fichier sélectionné sera remplacé." /><figcaption>Le fichier sélectionné sera remplacé.</figcaption></figure><div><p>Sauvegardez le fichier choisi. <b>Ref: keep</b> conserve la référence. Réservez <b>Ref: renew</b> à une nouvelle référence fiable. Avant de commencer, consultez la durée prévue pour chaque étalon et la durée totale.</p></div></div>
+<ol><li>Réglages · Choisissez le fichier (A à P). Mesurez la charge à l’ohmmètre. Vérifiez <b>Short</b>, <b>Load</b> et <b>Open</b>. Choisissez 1, 3 ou 5 balayages. Touchez <b>Start</b>.</li>
+<li>Court-circuit · À l’extrémité du câble de mesure, montez le court-circuit. Touchez <b>Start</b>. Ne bougez plus le connecteur. Attendez la fin de la barre de progression. Contrôlez le résultat avant <b>Next</b>.</li>
+<li>Circuit ouvert · Montez le circuit ouvert au même endroit. Touchez de nouveau <b>Start</b>. Vérifiez que le dessin correspond à l’étalon.</li>
+<li>Charge · Branchez la charge puis touchez <b>Start</b>. Laissez-la en place pour la première vérification. Si l’étalon paraît incorrect ou si le contact a bougé, vérifiez le raccord et touchez <b>Redo</b>. Ne choisissez <b>Keep</b> qu’après avoir contrôlé l’étalon séparément.</li>
+<li>Vérification du contact · Lisez R, X et le ROS sur huit fréquences au maximum dans la bande. La première lecture repose sur la charge que vous venez de définir. Débranchez-la, rebranchez-la et touchez <b>Measure</b>. Vérifiez la stabilité avant <b>Save</b>. <b>Cancel</b> conserve l’étalonnage enregistré.</li></ol>
+<p>Quand la comparaison est possible, un écart d’impédance supérieur à 15 % de la charge déclarée provoque une alerte. Un mauvais réglage du kit peut faire croire à une charge défectueuse. Corrigez la valeur après vérification à l’ohmmètre.</p>
+<p>À défaut de référence, le contrôle peut utiliser l’ancien étalonnage du fichier. Sans les deux, vérifiez vous-même les étalons. Examinez une mesure douteuse avec <b>Details</b>. Si le résultat change au rebranchement de la charge, nettoyez et serrez le connecteur puis utilisez <b>Redo all</b> avant <b>Save</b>.</p>
+<h3 id="c12s4">Fichiers OSL (profils)</h3>
+<div class="pair"><figure><img src="img-2.4.6/files.png" alt="Un fichier par câble ou adaptateur." /><figcaption>Un fichier par câble ou adaptateur.</figcaption></figure><div><p>Ouvrez <b>Calibration files</b>. Le nom permet de retrouver le bon plan de mesure, c’est-à-dire l’endroit où vous avez branché les étalons.</p></div></div>
+<p>L’analyseur garde 16 étalonnages OSL, A à P. Donnez à chacun un nom (le câble, l’adaptateur ou le connecteur avec lequel il a été fait) pour le retrouver sans vous rappeler ce que contient chaque lettre.</p>
+<h4>La liste</h4>
+<ul><li>Chaque ligne : la lettre, le nom, puis la date de l’étalonnage.</li>
+<li>Cadre blanc et lettre verte : le fichier utilisé en ce moment pour les mesures.</li>
+<li>« <b>other HW</b> » : fait avec un autre étalonnage matériel, à refaire. « <b>other band</b> » : fait avec une autre bande de fréquences, inutilisable.</li>
+<li>Touchez une ligne pour la choisir, puis un bouton en bas.</li></ul>
+<h4>Boutons</h4>
+<ul><li><b>Use</b> : les mesures utilisent ce fichier à partir de maintenant.</li>
+<li><b>Rename</b> : nommer le fichier (14 caractères). Un nom vide l’efface.</li>
+<li><b>Copy</b> : touchez ensuite le fichier de destination.</li>
+<li><b>Delete</b> : efface l’étalonnage et son nom (demande confirmation).</li>
+</ul>
+<ul><li>Les noms sont dans /aa/osl/names.txt (A=NOM, un par ligne) : vous pouvez aussi le modifier sur un ordinateur.</li></ul>
+<div class="pair"><figure><img src="img-2.4.6/backup.png" alt="Deux copies datées sont disponibles ici." /><figcaption>Deux copies datées sont disponibles ici.</figcaption></figure><div><ol><li>Choisissez <b>Backup</b> puis <b>Save now</b>. Attendez <b>Backup done</b>. Copiez /aa sur ordinateur.</li>
+<li>Pour restaurer, touchez la copie datée et confirmez par <b>Restore</b>. Tous les fichiers d’étalonnage sont remplacés. L’appareil vérifie la copie et sauvegarde d’abord l’état actuel. Il conserve la copie matérielle d’usine. En cas de <b>Restore incomplete</b>, vérifiez la carte et la copie précédente indiquée avant de mesurer.</li></ol></div></div>
+<h3 id="c12s5">|S21| Gain Calibration</h3>
+<div class="pair"><figure><img src="img-2.4.6/s21-calibration.png" alt="Un étalonnage en liaison directe enregistré." /><figcaption>Un étalonnage en liaison directe enregistré.</figcaption></figure><div><p>Repérez <b>Calibrated</b> et la date. Vérifiez le branchement avant <b>Redo</b>. Retirez tout atténuateur externe pour cette étape.</p></div></div>
+<ol><li>Première utilisation : reliez ANT et VNA par un câble court, touchez <b>Start</b> et attendez la fin.</li>
+<li>À la fin : retirez le câble, <b>S21 Gain</b> est prêt.</li>
+</ol>
+<h3 id="c12s6">Étalonnage de fréquence</h3>
+<div class="pair"><figure><img src="img-2.4.6/frequency.png" alt="Le canal 1 correspond à 446,00625 MHz." /><figcaption>Le canal 1 correspond à 446,00625 MHz.</figcaption></figure><div><p>Une partie par million (ppm) vaut 1 Hz à 1 MHz. Utilisez une porteuse stable de fréquence connue. Si possible, vérifiez la référence avec un fréquencemètre étalonné. Tenez les émetteurs à distance de l’entrée de mesure.</p></div></div>
+<p>Corrige le quartz de l’analyseur (Si5351) avec un signal dont vous connaissez la fréquence. Un quartz est souvent décalé de 10 à 50 ppm : à 446 MHz, 46 ppm décalent <b>Find Freq.</b> d’environ 20 kHz (deux canaux PMR).</p>
+<p>Une correction nulle déclenche un rappel à chaque démarrage lors de la première recherche.</p>
+<h4>Mode d’emploi</h4>
+<ol><li><b>Reference, MHz</b> : touchez-la pour taper la fréquence exacte en MHz, ou utilisez &lt; et &gt; pour choisir un canal sous <b>PMR446 channel</b> (Channel 1 à 16, de 446,00625 à 446,19375 MHz).</li>
+<li>Installez une petite antenne. Gardez le poste à plusieurs mètres. Ne le reliez jamais par câble.</li>
+<li>Touchez <b>Measure</b> et gardez l’émission environ 10 secondes, sans parler.</li>
+<li><b>Save</b> garde la nouvelle correction. Refaites ensuite <b>Measure</b> : l’écart doit être proche de 0 ppm.</li>
+</ol>
+<p><b>Undo</b> remet la correction que vous aviez en ouvrant l’écran.</p><h4 id="c12s7">Lire la correction</h4>
+<p>La recherche couvre 60 kHz de part et d’autre de la référence. Si la fréquence lue est trop basse, il faut augmenter la valeur du quartz. <b>Effect</b> indique l’erreur attendue sur 2 m et 70 cm.</p><table><thead><tr><th>Exemple sans correction initiale</th><th>Calcul</th></tr></thead><tbody><tr><td><b>Reference</b></td><td>446 000 000 Hz</td></tr><tr><td><b>Measured</b></td><td>445 980 000 Hz</td></tr><tr><td><b>Error</b></td><td>445 980 000 − 446 000 000 = −20 000 Hz</td></tr><tr><td>ppm</td><td>−20 000 ÷ 446 000 000 × 1 000 000 ≈ −45</td></tr><tr><td><b>Crystal</b></td><td>27 000 000 × 446 000 000 ÷ 445 980 000 ≈ 27 001 211 Hz</td></tr><tr><td><b>Trim</b></td><td>27 001 211 − 27 000 000 = +1 211 Hz</td></tr></tbody></table><p>La touche <b>Save</b> reste masquée si la lecture est instable, si l’écart absolu est inférieur à 0,3 ppm ou supérieur à 200 ppm, ou si la correction dépasse ±32 000 Hz.</p><h4>Bonnes références</h4>
+<ul><li>Un talkie PMR446 : ses canaux sont justes à environ 1 à 2,5 kHz près, donc le résultat est juste à 2 à 5 ppm. Mesurez deux talkies, ou deux canaux : des résultats proches confortent la correction. Suffisant pour <b>Find Freq.</b></li>
+<li>Mieux : un émetteur étalonné, un fréquencemètre sur le générateur RF, ou une balise connue, sur une porteuse sans modulation.</li></ul>
+<h4>Bon à savoir</h4>
+<ul><li>La correction agit sur toutes les fréquences de l’analyseur. Pour les mesures d’antenne, l’effet est minime (quelques kHz à 145 MHz).</li>
+<li>La valeur est aussi dans <b>Expert...</b> &gt; <b>Hardware values</b> &gt; <b>Si5351 correction</b>. 0 veut dire aucune correction.</li>
+<li>« <b>Too far for a crystal error</b> » : au-delà de 200 ppm, la référence est sans doute fausse.</li></ul>
+<h3 id="c12s8">Expert</h3>
+<div class="pair"><figure><img src="img-2.4.6/hardware.png" alt="Réglages matériels du synthétiseur." /><figcaption>Réglages matériels du synthétiseur.</figcaption></figure><div><p>Vérifiez d’abord la fréquence gravée sur le quartz. Après modification de <b>Si5351 crystal load</b>, refaites l’étalonnage de fréquence. Notez les réglages initiaux avant tout changement.</p></div></div>
+<p>Ouvrez <b>Calibration</b> → <b>Expert...</b> et confirmez uniquement si vous avez besoin des tests ou des réglages matériels.</p><ul><li><b>Hardware values</b> : deux pages de réglages (quartz et correction du Si5351, limites de bande, Rm et Radd du pont, port série). Une mauvaise valeur donne de mauvaises mesures. Certains redémarrent l’appareil à l’enregistrement.</li>
+<li><b>Oscillator Test</b> : fréquence la plus haute atteinte par le synthétiseur (après un changement de Si5351).</li>
+<li><b>IF spectrum (DSP)</b> : spectre des deux voies reçues par la carte de mesure, pour vérifier la carte.</li></ul>
+<h3 id="c12s9">HW Calibration</h3>
+<div class="pair"><figure><img src="img-2.4.6/hw.png" alt="L’étalonnage en cours reconnaît la charge." /><figcaption>L’étalonnage en cours reconnaît la charge.</figcaption></figure><div><p>Le pont compare la tension et le courant. Sa correction agit sur toutes les mesures. Sauvegardez les fichiers d’étalonnage avant toute intervention sur la carte.</p></div></div>
+<p>En usage normal, vous n’avez pas besoin de cet étalonnage matériel. Suivez uniquement la méthode de votre carte. La correction précédente est conservée dans errprev.osl et la première copie dans errfact.osl.</p><ul><li>Sur une carte clone, une piste relie les contacts WORK. Laissez-la intacte. Après 15 minutes de chauffe, vissez une charge connue de 50 Ω directement sur ANT. Touchez <b>50 Ohm load</b>. La lecture doit être proche de 50 Ω. Sinon vérifiez la charge et le raccord.</li>
+<li>Sur une carte d’origine avec cavalier JP8 mobile, laissez ANT libre. Choisissez <b>Jumper (orig. EU1KY)</b>. Déplacez JP8 de WORK vers HW CAL pour le balayage.</li></ul>
+<ol><li>Touchez <b>Start</b> et ne bougez plus la charge ou le cavalier. Contrôlez le résultat. Des valeurs hors limites bloquent <b>Save</b>. En cas de doute, choisissez <b>Discard</b>.</li>
+<li>Si les valeurs sont plausibles, touchez <b>Save</b>. Retirez la charge ou remettez JP8 sur WORK. Refaites l’OSL et l’étalonnage S21.</li>
+</ol><p>Pour rétablir la correction précédente, touchez <b>Restore</b> puis <b>Swap</b> si une copie existe. Contrôlez de nouveau la charge et refaites l’OSL et le S21.</p><h3 id="c12s10">Oscillator Test (Fmax)</h3>
+<p>Cherche la fréquence la plus haute que le synthétiseur Si5351 produit directement, puis propose de l’enregistrer.</p>
+<ul><li>Attendez la fin du test : Fosc affiche le résultat.</li>
+<li><b>Save and exit</b> enregistre la valeur, <b>Cancel and exit</b> l’abandonne.</li></ul>
+<p>Au-delà de cette fréquence, l’appareil travaille sur les harmoniques : la mesure reste possible mais moins précise.</p>
+<h3 id="c12s11">IF spectrum (DSP) : spectre du signal de mesure</h3>
+<p>Écran de diagnostic : il montre le spectre des deux voies reçues par la carte de mesure.</p>
+<ul><li>La rangée du haut change la fréquence de mesure (-500k à +500k).</li>
+<li>Les lignes Mag donnent le niveau et la fréquence du pic de chaque voie (rouge et verte).</li>
+</ul>
+<p>Un pic net vers 10 kHz sur les deux voies indique un fonctionnement normal.</p>
+</section>
+<section id="c13"><h2>13 · Ordinateur et réseau</h2>
+<p class="note">L’interface de commande locale ne demande aucun mot de passe. Toute personne qui y accède peut piloter le générateur et la commande PTT. Utilisez un réseau de confiance. N’ouvrez jamais les ports vers Internet.</p>
+<h3 id="c13s1">USB et NanoVNA-Saver</h3>
+<ol><li>Revenez au menu principal. Branchez un câble de données sur USB FS (CN13). Fermez les autres logiciels qui utilisent ce port.</li>
+<li>Dans NanoVNA-Saver, choisissez le nouveau port série (COM sous Windows, usbmodem sur Mac ou ttyACM sous Linux). Connectez-vous et lancez un balayage dans la bande de l’appareil. Vérifiez la courbe de réflexion.</li></ol>
+<p>La vitesse du port USB est libre. Les commandes AA-600 et NanoVNA passent aussi par le port TCP 5025. Utilisez un seul client à la fois. La liaison USB directe ne demande aucun script intermédiaire.</p>
+<h3 id="c13s2">Application de bureau</h3>
+<ol><li>Téléchargez le paquet distinct mini1300-app indiqué au chapitre 16. Décompressez-le. Avec Python 3 installé, ouvrez un terminal dans le dossier extrait et lancez la commande suivante.<pre>python3 mini1300_app.py</pre>
+</li><li>Gardez le terminal ouvert. Le navigateur utilise localhost sur le port 8130. L’anglais est la langue initiale. Choisissez le français ou une autre langue installée en haut à droite.</li>
+<li>Branchez Ethernet au routeur. Attendez l’adresse attribuée par DHCP. Dans <b>Connection</b>, choisissez <b>Network</b> et indiquez mini1300.local ou l’adresse du menu. Cliquez sur <b>Connect</b>. <b>Screen</b> reproduit l’écran et un clic simule un appui.</li>
+<li>En USB sous macOS ou Linux, choisissez USB puis <b>Refresh</b>, sélectionnez le port et cliquez sur <b>Connect</b>. Vous disposez du balayage, de la mesure ponctuelle et du générateur. Arrêtez le son, le PTT et le générateur avant <b>Disconnect</b>. Ctrl+C ferme le programme.</li></ol>
+<p>Dans <b>Sweep</b>, choisissez la plage et le nombre de points. Lancez le balayage puis exportez en <b>CSV</b> ou <b>Touchstone .s1p</b>. <b>Measurement</b> mesure un seul point. La touche <b>?</b> explique l’onglet actif.</p>
+<h3 id="c13s3">RF Diagnostics</h3>
+<ol><li>Utilisez Ethernet. Laissez une charge connue en place. Dans <b>RF Diagnostics</b>, mesurez le bruit avec la radiofréquence coupée. Comparez le niveau efficace (RMS) et les pics des voies courant et tension.</li>
+<li>Avec le signal actif, comparez les impédances brute et corrigée à la même fréquence. Enregistrez un tableau <b>CSV</b> avant toute modification. Refaites le test en changeant un seul raccord.</li></ol>
+<h3 id="c13s4">HTTP et JSON</h3>
+<p>Envoyez une seule requête GET à la fois sur le port 80. Utilisez les Hz. La plupart des réponses sont en texte structuré (JSON). Restez au menu principal pour mesurer. Une réponse 503 signale un appareil occupé ou indisponible.</p>
+<table class="api"><tbody><tr><td><code>/api/info</code><code>/api/cal</code></td><td>État de l’appareil et des étalonnages.</td></tr>
+<tr><td><code>/api/measure?f=27100000</code></td><td>Résistance R et réactance X à 27,1 MHz.</td></tr>
+<tr><td><code>/api/sweep?f1=26900000&amp;f2=27400000&amp;n=101</code></td><td>Fréquence, R et X. Maximum de 801 points.</td></tr>
+<tr><td><code>/api/rf?f=7100000&amp;mode=off</code></td><td>Bruit. Remplacez off par on pour l’impédance et les indicateurs de correction.</td></tr>
+<tr><td><code>/api/gen?f=0</code></td><td>Arrêt du générateur. Une fréquence non nulle le met en marche.</td></tr>
+<tr><td><code>/api/config?cable=0&amp;nscans=3</code></td><td>Modifie la longueur (0 à 3 000 cm) et le nombre de mesures (1, 3, 5, 7, 9, 11 ou 15).</td></tr>
+<tr><td><code>/api/oslfile?n=0&amp;off=0</code></td><td>Lecture par blocs. A à P correspondent à 0–15, le matériel à 16–18. Décalage en octets.</td></tr>
+<tr><td><code>/api/screen</code><code>/api/touch?x=10&amp;y=10&amp;ms=150</code></td><td>Image RGB565 compressée ou appui simulé en pixels et millisecondes.</td></tr></tbody></table>
+<h3 id="c13s5">Audio / PTT</h3>
+<p>Utilisez <code>/api/audio?on=1</code> pour démarrer et <code>/api/audio?on=0</code> pour arrêter. Le port UDP 5026 transporte le son mono 16 bits à 16 kHz. Depuis le menu principal, le son circule dans les deux sens. Dans <b>Audio DSP</b>, seule la sortie filtrée est transmise. Arrêtez le son avant de mesurer.</p>
+<p class="note">Uniquement pour une émission autorisée, <code>/api/ptt?on=1&amp;ms=2000</code> active PB4 pendant deux secondes. Renouvelez avant expiration pour maintenir l’émission. Relâchez avec <code>/api/ptt?on=0</code> et vérifiez le retour en réception.</p>
+</section>
+<section id="c14"><h2>14 · Mises à jour et retour en arrière</h2>
+<p class="note">À la rédaction de ce manuel, la version publiée est la 2.4.5. Le firmware 2.4.6 est une version de test locale. Il ne figure pas sur la page de téléchargement. Installer la 2.4.5 remplace la version de test.</p>
+<p>Ouvrez <b>Settings</b> &gt; <b>Update</b> avec Ethernet branché.</p>
+<h3 id="c14s1">Mise à jour depuis GitHub</h3>
+<p>Télécharge depuis le projet sur GitHub les dernières pages d’aide, images, langues et certificats racines, et signale la sortie d’un nouveau firmware.</p>
+<ul><li><b>Check now</b> : se connecte à GitHub (Ethernet nécessaire) et installe ce qui est nouveau sur la carte SD. <b>Stop</b> l’interrompt.</li>
+<li><b>Firmware</b> : une pastille orange en haut à droite du menu principal signale un firmware plus récent. La toucher ouvre cet écran. <b>How to install</b> affiche l’adresse du flasheur web et un QR code à scanner au téléphone. Le firmware s’installe depuis un ordinateur.</li>
+<li>La case : vérifie et installe automatiquement au branchement de l’Ethernet, puis une fois par jour. Toucher l’écran la met en pause.</li>
+</ul>
+<h4>Où vont les fichiers</h4>
+<ul><li>/HELP/&lt;langue&gt;/ : pages d’aide et images. Une nouvelle langue apparaît d’elle-même dans <b>Settings</b> &gt; <b>Help</b>.</li>
+<li>/UPDATE/ : certificats racines (ROOTS.PEM) et état des mises à jour.</li></ul>
+<p>Vos réglages et étalonnages (/aa) ne sont jamais modifiés.</p>
+<h4>Sécurité</h4>
+<p>La connexion est chiffrée (HTTPS) et le certificat du serveur est vérifié. Chaque fichier est contrôlé (taille et SHA-256) avant de remplacer l’ancien.</p>
+<p>Les manuels proposés vont dans /MANUAL. Si le firmware installé est plus récent que la version publiée, l’aide et les manuels existants sont conservés. Les fichiers manquants peuvent provenir de la version antérieure. Vérifiez leur version.</p>
+<h3 id="c14s2">Flasheur web</h3>
+<ol><li>Sauvegardez les étalonnages et copiez /aa sur ordinateur. Gardez le chargeur branché. Reliez la prise mini-USB ST-Link avec un câble de données.</li>
+<li>Ouvrez le flasheur web dans Chrome ou Edge sur ordinateur (chapitre 16). Sélectionnez la sonde. Conservez la sauvegarde du firmware d’origine. Choisissez la version voulue et lancez <b>Flash</b>.</li>
+<li>Attendez la vérification avant de débrancher. Redémarrez et contrôlez la version dans <b>Info</b>. Testez une charge connue avant utilisation.</li></ol>
+<h3 id="c14s3">Ligne de commande avec pyOCD</h3>
+<ol><li>Gardez le même branchement. Dans un dossier contenant le binaire publié, sauvegardez d’abord 1 Mio de mémoire flash. Utilisez un nouveau nom de sauvegarde. En cas d’échec de lecture, arrêtez-vous.<pre>pyocd cmd -t stm32f746nghx -c "savemem 0x08000000 1048576 backup.bin"</pre>
+</li><li>Vérifiez la taille de la sauvegarde (1 048 576 octets). Pour installer la version publiée, exécutez cette commande.<pre>pyocd flash -t stm32f746nghx --base-address 0x08000000 mini1300-2.4.5.bin</pre>
+</li></ol>
+<p>Pour revenir en arrière, remplacez le nom du binaire par la sauvegarde vérifiée de cet appareil. Le flasheur propose aussi 1.05 et 1.0A. Rétablissez les fichiers de carte correspondants. Contrôlez de nouveau l’étalonnage.</p></section>
+<section id="c15"><h2>15 · Limites et dépannage</h2>
+<h4>Points forts et limites de l’analyseur</h4><p>En HF et VHF, le balayage permet de comparer les réglages d’antenne et de repérer les creux. Au-delà de la limite directe du générateur, les harmoniques réduisent la précision. Des sauts peuvent apparaître aux repères orange. Le S21 compare le gain ou la perte à une liaison directe, sans mesurer la puissance absolue. Le signal carré du générateur contient des harmoniques. Filtrez-le avant de tester un récepteur sensible.</p><table><thead><tr><th>Message à l’écran</th><th>Que faire</th></tr></thead><tbody><tr><td><b>Device not calibrated</b></td><td>Choisissez <b>Go calibrate</b>. Vérifiez l’OSL avant de vous fier à une mesure.</td></tr>
+<tr><td><b>Not calibrated</b></td><td>Ouvrez la tuile concernée dans <b>Calibration</b>. Si le défaut persiste, contrôlez la carte.</td></tr>
+<tr><td><b>other band</b> • <b>other HW</b></td><td>Refaites l’OSL. Après changement des limites de bande, refaites tous les étalonnages.</td></tr>
+<tr><td><b>No clear dip</b></td><td>Vérifiez le raccord et élargissez le balayage. Attendez avant de couper l’antenne.</td></tr>
+<tr><td><b>S21 calibration required</b></td><td>Reliez les deux prises de mesure et faites l’étalonnage direct sans atténuateur.</td></tr>
+<tr><td><b>Nothing measured yet</b></td><td>Activez une bande et attendez les étoiles avant <b>Save check</b>.</td></tr>
+<tr><td><b>No signal found</b></td><td>Vérifiez la plage et l’antenne. Essayez <b>Self-test</b> avec <b>All HF</b>.</td></tr>
+<tr><td><b>Frequency not calibrated</b></td><td>Une correction nulle déclenche le rappel une fois par démarrage. <b>Go calibrate</b> ouvre le réglage. <b>OK, got it</b> permet de poursuivre.</td></tr>
+<tr><td><b>Too far for a crystal error:</b></td><td>Vérifiez le canal exact de référence et le réglage du quartz.</td></tr>
+<tr><td><b>Far end looks shorted: open it</b></td><td>Retirez la terminaison puis relancez <b>Line Z0</b>.</td></tr>
+<tr><td><b>Values moved after reconnecting: check the connector, Redo all.</b></td><td>Contrôlez le contact de la charge et refaites les trois balayages.</td></tr>
+<tr><td><b>Backup failed</b></td><td>Vérifiez l’espace libre et l’accès à la carte. À 99 copies, archivez les anciennes sur ordinateur.</td></tr>
+<tr><td><b>Help is not installed</b></td><td>Vérifiez le dossier de langue et le niveau de rangement de INDEX.TXT.</td></tr>
+<tr><td><b>no cable</b> • <b>DHCP...</b></td><td>Vérifiez le câble Ethernet et le service DHCP du routeur.</td></tr></tbody></table><h4>Autres symptômes</h4><table><thead><tr><th>Symptôme</th><th>Que faire</th></tr></thead><tbody><tr><td>Valeurs incohérentes</td><td>Testez une charge connue de 50 Ω. Vérifiez le fichier OSL, la longueur de câble et les adaptateurs.</td></tr><tr><td>503</td><td>Arrêtez l’audio réseau et revenez au menu principal. Relancez une seule requête à la fois.</td></tr><tr><td>Port série muet</td><td>Rebranchez un câble de données sur USB FS. Fermez les autres clients et resélectionnez le port.</td></tr><tr><td>Écran figé</td><td>Attendez la fin de tout transfert. Si le blocage persiste, appuyez sur RESET sur la carte. Les modifications non enregistrées peuvent être perdues.</td></tr><tr><td>Heure incorrecte</td><td>Vérifiez le décalage UTC et la règle d’été, puis utilisez <b>Set by NTP</b> ou réglez l’heure manuellement.</td></tr><tr><td>Batterie absente ou imprécise</td><td>Vérifiez <b>Show battery voltage</b> et les seuils de charge. Réservez <b>Set as full</b> à une batterie entièrement chargée.</td></tr><tr><td>Décalage constant dans <b>Find Freq.</b></td><td>Après la chauffe, comparez deux porteuses connues. Si le décalage persiste, refaites l’étalonnage de fréquence.</td></tr></tbody></table></section>
+<section id="c16"><h2>16 · Nouveautés et références</h2>
+<table><thead><tr><th>Version</th><th>Nouveautés</th></tr></thead><tbody><tr><td>2.0</td><td><ul><li>Pilotez les mesures par Ethernet. <a href="#c13">§ 13</a></li><li>Écoutez et commandez l’émission à distance. <a href="#c13">§ 13</a></li></ul></td></tr>
+<tr><td>2.1</td><td><ul><li>L’écran se rafraîchit sans scintiller. <a href="#c1">§ 1</a></li><li>La réactance proche de zéro est plus fiable. <a href="#c4">§ 4</a></li></ul></td></tr>
+<tr><td>2.2</td><td><ul><li>Lisez la longueur électrique en degrés. <a href="#c5">§ 5</a></li><li>Mesurez l’impédance d’un câble ouvert. <a href="#c5">§ 5</a></li></ul></td></tr>
+<tr><td>2.2-1</td><td><ul><li>L’horloge utilise l’heure réseau et le bus I2C se débloque automatiquement. <a href="#c11">§ 11</a></li><li>Suivez les étapes OSL et récupérez la correction précédente du pont. <a href="#c12">§ 12</a></li><li>Écoutez le son filtré à distance. <a href="#c8">§ 8</a></li></ul></td></tr>
+<tr><td>2.2-2</td><td><ul><li>L’appareil contrôle la charge et bloque les corrections matérielles hors limites. <a href="#c12">§ 12</a></li><li>L’horloge réessaie après un échec et change de date à minuit. <a href="#c11">§ 11</a></li></ul></td></tr>
+<tr><td>2.3</td><td><ul><li>La couleur indique le rôle des touches de la barre commune. <a href="#c3">§ 3</a></li><li>Consultez l’aide dans votre langue depuis la mesure. <a href="#c3">§ 3</a></li></ul></td></tr>
+<tr><td>2.4.0</td><td><ul><li>Téléchargez l’aide par liaison sécurisée et vérifiez les versions disponibles. <a href="#c14">§ 14</a></li><li>La courbe des défauts de câble utilise une réponse à l’échelon révisée. <a href="#c5">§ 5</a></li><li>Les fréquences de résonance du quartz sont plus précises. <a href="#c7">§ 7</a></li><li>Le moyennage écarte les valeurs aberrantes et les réglages sont regroupés. <a href="#c11">§ 11</a></li><li>Copiez les fichiers depuis le nouvel écran de transfert. <a href="#c10">§ 10</a></li></ul></td></tr>
+<tr><td>2.4.1</td><td><ul><li>Vérifiez les étalonnages avant de mesurer. <a href="#c12">§ 12</a></li><li>Scannez un code QR pour accéder au flasheur web. <a href="#c14">§ 14</a></li></ul></td></tr>
+<tr><td>2.4.2</td><td><ul><li>Le curseur repère le ROS minimal et l’accord indique de combien modifier le brin. <a href="#c4">§ 4</a></li><li>Compensez l’atténuateur externe dans le gain affiché. <a href="#c6">§ 6</a></li><li>Nommez vos fichiers d’étalonnage. <a href="#c12">§ 12</a></li><li>Saisissez la révision de carte et enregistrez un rapport. <a href="#c11">§ 11</a></li><li>Utilisez la liaison série USB directe et le diagnostic RF par réseau. <a href="#c13">§ 13</a></li></ul></td></tr>
+<tr><td>2.4.3</td><td><ul><li>Le conseil d’accord disparaît si le creux est incertain. <a href="#c4">§ 4</a></li><li>Le S21 conserve les fréquences au-dessus de 100 MHz et signale tout étalonnage manquant. <a href="#c6">§ 6</a></li><li>Les sauvegardes sont contrôlées avant restauration. <a href="#c12">§ 12</a></li></ul></td></tr>
+<tr><td>2.4.4</td><td><ul><li>Les réglages courants tiennent sur trois pages. <a href="#c11">§ 11</a></li><li>Les réglages experts rejoignent les étalonnages. Les clones utilisent une charge de 50 Ω. <a href="#c12">§ 12</a></li><li>Un dessin repère les prises USB. <a href="#c10">§ 10</a></li></ul></td></tr>
+<tr><td>2.4.5</td><td><ul><li>Comparez les courbes, lisez la largeur de bande et le Q et repérez les changements d’harmonique. <a href="#c4">§ 4</a></li><li>Comparez les bandes par étoiles et choisissez le sens de variation du son. <a href="#c4">§ 4</a></li><li>Mesurez le facteur de vélocité et contrôlez un stub coupé. <a href="#c5">§ 5</a></li><li>Identifiez les étalons et vérifiez les alertes de chauffe et d’étalonnage. <a href="#c12">§ 12</a></li></ul></td></tr>
+<tr><td>2.4.6 • test</td><td><ul><li>Créez des jeux de bandes et comparez les contrôles enregistrés. <a href="#c4">§ 4</a></li><li>Recherchez un signal par plage ou par jeu et examinez le spectre. <a href="#c7">§ 7</a></li><li>Corrigez le quartz avec une porteuse connue. <a href="#c12">§ 12</a></li><li>Consultez ensemble le réseau, l’heure et la batterie. <a href="#c3">§ 3</a></li><li>Les mises à jour automatiques préservent les fichiers d’aide de test existants. <a href="#c14">§ 14</a></li></ul></td></tr></tbody></table><h3 id="c16s1">Références</h3>
+<pre>https://github.com/thomz0r/mini1300-firmware/releases
+https://thomz0r.github.io/mini1300-firmware/flasher/
+https://github.com/thomz0r/mini1300-app</pre>
+<p>EU1KY AA v3 · DH1AKF · KD8CEC · édition TomZ · GPL v3</p></section></body></html>
