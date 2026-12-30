@@ -1,4 +1,4 @@
-# Firmware Mini1300 2.4.6
+# Firmware Mini1300 2.4.7
 
 [English](README.md) · **Français**
 
@@ -15,10 +15,10 @@ Basé sur EU1KY AA v3, DH1AKF et la 1.0A de KD8CEC, installée d'usine sur les a
 
 ## Téléchargement
 
-- **Firmware 2.4.6** : [mini1300-2.4.6.bin](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.6/mini1300-2.4.6.bin) · [notes de version](https://github.com/thomz0r/mini1300-firmware/releases/tag/v2.4.6)
-- **Aide pour la carte SD** : [help-fr.zip](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.6/help-fr.zip) · [help-en.zip](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.6/help-en.zip), ou Settings > Update
-- **[Flasheur web](https://thomz0r.github.io/mini1300-firmware/flasher/)** (Chrome ou Edge) : installe la 2.4.6, ou revient à la 1.05 ou à la 1.0A.
-- **Manuel** (2.4.2, PDF) : [Français](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.2/manuel-mini1300-2.4.2-fr.pdf) · [English](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.2/mini1300-2.4.2-manual-en.pdf). L'aide intégrée couvre chaque écran.
+- **Firmware 2.4.7** : [mini1300-2.4.7.bin](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.7/mini1300-2.4.7.bin) · [notes de version](https://github.com/thomz0r/mini1300-firmware/releases/tag/v2.4.7)
+- **Aide pour la carte SD** : [help-fr.zip](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.7/help-fr.zip) · [help-en.zip](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.7/help-en.zip), ou Settings > Update
+- **[Flasheur web](https://thomz0r.github.io/mini1300-firmware/flasher/)** (Chrome ou Edge) : installe la 2.4.7, ou revient à la 1.05 ou à la 1.0A.
+- **Manuel** (2.4.7, PDF) : [Français](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.7/manuel-mini1300-2.4.7-fr.pdf) · [English](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.7/mini1300-2.4.7-manual-en.pdf). L'aide intégrée couvre chaque écran.
 - **Appli pour l'ordinateur** (Mac, Linux, Windows) : [mini1300-app](https://github.com/thomz0r/mini1300-app), balayages, abaque de Smith, écran en direct, réseau ou USB.
 
 Une **carte microSD est obligatoire** : réglages et calibrations sont dans `/aa`, l'aide dans `HELP/FR` ou `HELP/EN`.
@@ -27,23 +27,20 @@ Une **carte microSD est obligatoire** : réglages et calibrations sont dans `/aa
 
 1. Mettez la carte sur un ordinateur : sortez-la et utilisez un lecteur de carte, ou ouvrez **Settings > USB Transfer**,
    branchez un câble USB sur la prise **USB HS** de la carte (pas la prise ST-Link) et touchez *Start USB*.
-2. Décompressez [help-fr.zip](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.6/help-fr.zip) ou [help-en.zip](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.6/help-en.zip) à la racine de la carte. Cela crée `HELP/FR` ou `HELP/EN`.
+2. Décompressez [help-fr.zip](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.7/help-fr.zip) ou [help-en.zip](https://github.com/thomz0r/mini1300-firmware/releases/download/v2.4.7/help-en.zip) à la racine de la carte. Cela crée `HELP/FR` ou `HELP/EN`.
 3. Éjectez le disque, puis touchez *Done* (ou remettez la carte). Choisissez la langue dans **Settings > Help**.
 
 Le dossier `/aa` (réglages, calibrations, captures) est créé au démarrage : ne le supprimez pas, sauvegardez-le.
 
-## Nouveautés de la 2.4.6
+## 2.4.7 : l'horloge garde l'heure
 
-Des jeux de bandes dans Multi SWR, un nouveau Find Freq. et un étalonnage de fréquence. Vos réglages et calibrations sont conservés.
+Jusqu'à la 2.4.6, l'horloge pouvait perdre l'heure à chaque extinction de l'analyseur. Je m'en suis rendu compte en changeant la pile de l'horloge.
 
-- **Multi SWR > jeux de bandes** (nouveau) : 8 jeux tout prêts (HAM HF, LF, VHF-UHF, CB, PMR / LPD, LoRa / ISM, marine et aviation, radiodiffusion) et jusqu'à 10 jeux personnels de 12 bandes, au nom d'une antenne. Chaque jeu personnel garde son fichier OSL et son dernier contrôle, affiché en gris. Vue en courbes ou en liste.
-- **Find Freq.** refait : *My range* (gardée sur la carte SD), *Band set*, *All HF*, *Repeat*, *Show spectrum* et *Self-test*. La bande et le canal sont affichés, et le côté image du mélangeur est contrôlé.
-- **Calibration > Frequency calibration** (nouveau) : corrige le quartz du Si5351, en ppm, avec un signal de fréquence connue, par exemple un talkie PMR446. Le calcul est affiché ligne par ligne, avec *Save* et *Undo*.
-- **Find Freq.** le rappelle une fois par allumage tant que la fréquence n'est pas étalonnée.
-- Une correction Si5351 négative est maintenant lue correctement.
-- La mise à jour automatique ne remplace plus les aides d'un firmware plus récent.
-- Aides à jour (Multi SWR, Find Freq., Calibration, Frequency calibration).
+Quand la pile est vide ou qu'on la remplace, la puce d'horloge s'arrête. Le firmware croyait alors qu'il n'y avait pas de puce et ne la relançait jamais, même après un réglage à la main ou par NTP.
 
+La 2.4.7 relance la puce au démarrage. Après la mise à jour, réglez l'heure une fois (à la main ou par NTP) : elle est gardée, tant que la pile est bonne.
+
+Les manuels (français et anglais) sont à jour, avec les photos du changement de pile et un glossaire. L'image d'aide Calibration aussi.
 
 ## Points forts
 
@@ -56,6 +53,20 @@ Des jeux de bandes dans Multi SWR, un nouveau Find Freq. et un étalonnage de fr
 - **Câbles** : extension de port, longueur électrique, Z0 d'une ligne.
 
 ## Historique
+
+<details><summary><b>Jeux de bandes Multi SWR, Find Freq. refait, étalonnage de fréquence (2.4.6)</b></summary>
+
+Des jeux de bandes dans Multi SWR, un nouveau Find Freq. et un étalonnage de fréquence. Vos réglages et calibrations sont conservés.
+
+- **Multi SWR > jeux de bandes** (nouveau) : 8 jeux tout prêts (HAM HF, LF, VHF-UHF, CB, PMR / LPD, LoRa / ISM, marine et aviation, radiodiffusion) et jusqu'à 10 jeux personnels de 12 bandes, au nom d'une antenne. Chaque jeu personnel garde son fichier OSL et son dernier contrôle, affiché en gris. Vue en courbes ou en liste.
+- **Find Freq.** refait : *My range* (gardée sur la carte SD), *Band set*, *All HF*, *Repeat*, *Show spectrum* et *Self-test*. La bande et le canal sont affichés, et le côté image du mélangeur est contrôlé.
+- **Calibration > Frequency calibration** (nouveau) : corrige le quartz du Si5351, en ppm, avec un signal de fréquence connue, par exemple un talkie PMR446. Le calcul est affiché ligne par ligne, avec *Save* et *Undo*.
+- **Find Freq.** le rappelle une fois par allumage tant que la fréquence n'est pas étalonnée.
+- Une correction Si5351 négative est maintenant lue correctement.
+- La mise à jour automatique ne remplace plus les aides d'un firmware plus récent.
+- Aides à jour (Multi SWR, Find Freq., Calibration, Frequency calibration).
+
+</details>
 
 <details><summary><b>Nouvelles mesures, aides à la calibration (2.4.5)</b></summary>
 
@@ -374,7 +385,8 @@ Tables de calibration et tampons de travail déplacés de la RAM interne vers la
 | 2.4.3 | corrections de la relecture du code : *No clear dip* dans Tune SWR ; S21 au-dessus de 100 MHz et *calibration required* ; port série USB qui repart ; sauvegardes et restaurations OSL sûres ; réglages SD bornés ; ancien code retiré |
 | 2.4.4 | Settings simplifié ; Expert dans Calibration ; calibration HW avec une charge 50 ohms sur les cartes clones ; croquis USB Transfer ; firmware plus petit de 154 Ko |
 | 2.4.5 | Sweep : courbe Ref, largeur de bande et Q, traits d'harmonique ; étoiles Multi SWR ; son Tune SWR grave ou aigu ; page Cable (facteur de vélocité, stubs) ; Identify et alertes de Calibration ; corrections Snapshot |
-| **2.4.6** | jeux de bandes Multi SWR ; Find Freq. refait ; Frequency calibration (correction du quartz) et son rappel ; correction Si5351 négative réparée |
+| 2.4.6 | jeux de bandes Multi SWR ; Find Freq. refait ; Frequency calibration (correction du quartz) et son rappel ; correction Si5351 négative réparée |
+| **2.4.7** | horloge corrigée : l'heure est gardée après l'extinction ; manuels à jour |
 
 Chaque version a son tag git. Les binaires sont joints aux releases GitHub. La branche `upstream-fixes` ne
 contient que les corrections génériques, sur la 1.0A d'origine.
@@ -383,7 +395,7 @@ contient que les corrections génériques, sur la 1.0A d'origine.
 
 **Le plus simple : le [flasheur web](https://thomz0r.github.io/mini1300-firmware/flasher/)** (Chrome ou Edge sur un ordinateur, rien à installer) :
 il montre où brancher le câble, sauvegarde le firmware en place, flashe le firmware et vérifie l'écriture. Il propose
-la 2.4.6, la 1.05 d'EU1KY et la 1.0A d'origine. Gardez le
+la 2.4.7, la 1.05 d'EU1KY et la 1.0A d'origine. Gardez le
 Mini1300 sur son chargeur pendant toute l'opération.
 
 En ligne de commande :
@@ -391,7 +403,7 @@ En ligne de commande :
 **Sauvegardez d'abord la flash d'origine** (par exemple `pyocd cmd -t stm32f746nghx -c "savemem 0x08000000 1048576 sauvegarde.bin"`). Puis :
 
 ```bash
-pyocd flash -t stm32f746nghx --base-address 0x08000000 mini1300-2.4.6.bin
+pyocd flash -t stm32f746nghx --base-address 0x08000000 mini1300-2.4.7.bin
 ```
 
 La copie du `.bin` sur le disque `DIS_F746NG` (ou `ST-LINK`) du ST-Link a donné chez nous une écriture incomplète : relisez
@@ -419,6 +431,6 @@ Prérequis : ARM GCC 10.3-2021.10, par défaut dans `../outils/`, sinon indiquez
 - LwIP 2.1.3 (Adam Dunkels et contributeurs), licence BSD (`Src/net/lwip/COPYING`)
 - Correctifs SD, mémoire, BMP, captures et Touchstone repris du firmware EU1KY 1.04
 - Mbed TLS 3.6 (Arm et contributeurs), licence Apache 2.0, pour les mises à jour HTTPS
-- Modifications 1.0B–2.4.6 : TomZ
+- Modifications 1.0B–2.4.7 : TomZ
 
 Licence : GNU GPL v3 (voir `LICENSE`). Certains fichiers d'origine portent aussi la licence WTFPL de leur auteur.
