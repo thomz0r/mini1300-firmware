@@ -66,3 +66,7 @@ table{break-before:auto}
 .pair.pile{align-items:flex-start}
 .pile figure{width:45mm}
 .pile p:first-child{margin-top:0}
+
+#c17 td:first-child,#c17 th:first-child{width:24%;font-weight:700;color:#143f57}
+#c17 tr{break-inside:avoid}
+@media print{#c17,#c17s3{break-before:page}}

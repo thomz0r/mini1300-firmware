@@ -9,6 +9,7 @@ DS1307 qui a perdu VCC et pile revient oscillateur arrêté (bit CH) ; le firmwa
 gardés. Info : « clock chip » au lieu de « DS3231 ». Essai sur l'appareil le 30/12 : puce arrêtée exprès (0x80 au registre 0),
 reset, CH=0 et secondes qui avancent, puis 10 min hors tension : heure gardée. Aide : CALIB.PNG montre les quatre
 tuiles du menu Calibration. Manuels 2.4.7 EN et FR (`docs/manual/`), avec « Horloge » (changer la pile B1, MS621FE).
+Manuels : tableau des facteurs de vélocité (ch. 5) et glossaire (ch. 17).
 
 **2.4.6 · publication (2026-12-20, tag `v2.4.6`, binaire SHA-256 `7d5ef022…591b`)** : jeux de bandes Multi SWR
 (`multiswr.c` : 8 jeux intégrés, 10 personnels dans `/aa/multi/SETnn.TXT`, fichier OSL et dernier contrôle par jeu), Find Freq.
