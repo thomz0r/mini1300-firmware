@@ -235,7 +235,7 @@ static void collect(void)
          CFG_GetParam(CFG_PARAM_SI5351_CAPS) == 1 ? "6 pF" : CFG_GetParam(CFG_PARAM_SI5351_CAPS) == 2 ? "8 pF" : "10 pF");
     LINE(K_TEXT, "Band", "%s to %s (Si5351 max %s)", mhz(CFG_GetParam(CFG_PARAM_BAND_FMIN), a),
          mhz(CFG_GetParam(CFG_PARAM_BAND_FMAX), b), mhz(CFG_GetParam(CFG_PARAM_SI5351_MAX_FREQ), d));
-    LINE(K_TEXT, "Clock", "%s", RTCpresent ? "DS3231 module" : "internal (no DS3231)");
+    LINE(K_TEXT, "Clock", "%s", RTCpresent ? "clock chip" : "internal (no clock chip)");
 
     /* ---- page 2 : carte SD et calibrations ---- */
     pageStart[npages++] = nlines;
@@ -305,7 +305,7 @@ static void collect(void)
             LINE(K_WARN, "Ethernet", "cable, waiting for DHCP");
         LINE(CDCSER_IsConnected() ? K_GOOD : K_TEXT, "USB serial", "%s", //2.4.2 : prise USB FS (CN13)
              CDCSER_IsConnected() ? "connected (USB FS socket)" : "not connected (USB FS socket)");
-        LINE(K_TEXT, "Time", "%s", HG_TimeKnown() ? "set by NTP" : (RTCpresent ? "DS3231" : "internal clock"));
+        LINE(K_TEXT, "Time", "%s", HG_TimeKnown() ? "set by NTP" : (RTCpresent ? "clock chip" : "internal clock"));
 
         uint32_t fac = CFG_GetParam(CFG_PARAM_Volt_max_Factor);
         if (fac == 0) fac = 614;

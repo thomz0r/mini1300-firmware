@@ -119,6 +119,11 @@ int main(void)
 
     CAMERA_IO_Init();// I2C connection
     Sleep(50);
+    //2.4.7 : clock chip stopped after a loss of supply: restarted with the last known date
+    uint32_t cfgDate = CFG_GetParam(CFG_PARAM_Date), cfgTime = CFG_GetParam(CFG_PARAM_Time);
+    if (cfgDate < 20010101 || cfgDate > 20791231) cfgDate = 20000101; //no date
+    if (cfgTime > 2359 || cfgTime % 100 > 59) cfgTime = 0;
+    int rtcRestarted = RTC_RestartIfHalted(cfgDate, cfgTime);
     getTime(&time,&second,&AMPM,0);
     getDate(&date);
 
@@ -150,13 +155,17 @@ int main(void)
     getTime(&time1,&second1,&AMPM1,0);
     // second=second1;//      ************************** TEST without RTC
     getDate(&date1);
-    if(second==second1){// realtime clock is not present
+    if(second==second1 && !rtcRestarted){// realtime clock is not present
         RTCpresent=0;
         date=CFG_GetParam(CFG_PARAM_Date);
         if(date==0) NoDate=1;
         time=CFG_GetParam(CFG_PARAM_Time);
     }
-    else  RTCpresent=1;
+    else
+    {
+        RTCpresent=1;
+        if(date1<20010101) NoDate=1; //2.4.7 : chip running but never set
+    }
 //  RTCpresent=false;//   ************************** TEST
     //Run main window function
     MainWnd(); //Never returns

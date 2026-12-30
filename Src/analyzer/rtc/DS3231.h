@@ -55,6 +55,7 @@ void getTime(uint32_t *rtctime, unsigned char *second, short *AMPM, short hour_f
 void getDate(uint32_t *date);
 void setTime(uint32_t timeSet, unsigned char sSet, short am_pm_state, short hour_format);
 void setDate(uint32_t dateSet);
+int RTC_RestartIfHalted(uint32_t dateSet, uint32_t timeSet);
 float getTemp();
 
 #endif

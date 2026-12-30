@@ -1197,6 +1197,7 @@ int k;
         rqExitR=1;// back to main menu
         return;
     }
+    NoDate=0; //2.4.7 : a date was entered
     if(RTCpresent){
         setDate(date);
     }

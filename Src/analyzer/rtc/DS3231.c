@@ -150,6 +150,20 @@ uint32_t temp;
 }
 
 
+//2.4.7 : a DS1307 that lost its supply (VCC and backup battery) comes back with its oscillator
+//stopped (CH, bit 7 of the seconds register) and undefined registers. It only runs again once it
+//is written, so it must not be taken for a missing chip. Bit 7 is always 0 on a DS3231, and a
+//chip that does not answer reads as 0.
+//Returns 1 when the chip was stopped and runs again, set to dateSet (yyyymmdd) and timeSet (hhmm).
+int RTC_RestartIfHalted(uint32_t dateSet, uint32_t timeSet)
+{
+         if(!(DS3231_Read(secondREG) & 0x80)) return 0;
+         setDate(dateSet);
+         setTime(timeSet, 0, 0, 0);// writes the seconds: clears CH
+         return (DS3231_Read(secondREG) & 0x80) ? 0 : 1;
+}
+
+
 float getTemperature()
 {
          register float t = 0.0;
