@@ -63,4 +63,6 @@ table{break-before:auto}
 @media screen and (max-width:620px){.pair{display:block}figure{width:100%;margin-bottom:1em}.toc ol{columns:1}}
 
 @media print{#c15s1{break-before:page;margin-top:0}}
+.pair.pile{align-items:flex-start}
 .pile figure{width:45mm}
+.pile p:first-child{margin-top:0}
