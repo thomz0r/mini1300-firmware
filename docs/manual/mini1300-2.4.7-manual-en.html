@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Mini1300 • Antenna analyser • User manual • firmware 2.4.7</title><link rel="stylesheet" href="manual-2.4.7.css" /></head><body>
+<header class="cover"><h1>Mini1300</h1><p class="sub">Antenna analyser • User manual</p><img src="img-2.4.7/menu.png" alt="Main menu" /><p class="sub">firmware 2.4.7</p><p class="meta">STM32F746G-Discovery • Si5351 • 0.1–1300 MHz</p></header>
+<nav class="toc"><h2>Contents</h2><ol><li><a href="#c1">Overview and specifications</a></li><li><a href="#c2">Your first measurement</a></li><li><a href="#c3">Main menu and help</a></li><li><a href="#c4">Measuring an antenna</a></li><li><a href="#c5">Cables and faults</a></li><li><a href="#c6">Transmission and gain</a></li><li><a href="#c7">Finding signals and testing components</a></li><li><a href="#c8">Listening and recording</a></li><li><a href="#c9">Generating signals and using beacons</a></li><li><a href="#c10">Snapshots and microSD files</a></li><li><a href="#c11">Settings and instrument checks</a></li><li><a href="#c12">Choosing and checking a calibration</a></li><li><a href="#c13">Computer and network</a></li><li><a href="#c14">Updates and recovery</a></li><li><a href="#c15">Limits and troubleshooting</a></li><li><a href="#c16">What’s new and references</a></li></ol></nav>
+<section id="c1"><h2>1 · Overview and specifications</h2>
+<p>The Mini1300 sends a weak radio signal into the antenna and measures what comes back. SWR means standing wave ratio. A reading of 1 means a perfect match to the selected impedance, normally 50 Ω. A low SWR alone cannot tell you how well the antenna radiates.</p>
+<table><thead><tr><th>Specification</th><th>Mini1300</th></tr></thead><tbody><tr><td>Frequency range</td><td>0.1–1300 MHz nominal. Check the configured limits in <b>Info</b>.</td></tr><tr><td>Measured values</td><td>SWR, resistance R, reactance X, impedance magnitude |Z|, return loss, equivalent inductance or capacitance and quality factor Q.</td></tr><tr><td>Reference impedance</td><td>50 Ω (<b>Reference Z0</b>).</td></tr><tr><td>Modes</td><td>Single point, sweep, band sets, tuning, cable tests, transmission, signal search, crystal and L/C tests, audio, generator and beacons.</td></tr><tr><td>Connectors</td><td>ANT (N female) is the antenna socket. In signal search and frequency calibration, RF refers to ANT. VNA (SMA) is the second socket for transmission tests. Check S2 wiring on variants (chapter 11).</td></tr><tr><td>Display</td><td>4.3-inch capacitive touch screen, 480 × 272 pixels. Double buffering prevents flicker.</td></tr><tr><td>Power and charging</td><td>USB or internal Li-ion battery. USB charger rated for 5 V, 1.5 A.</td></tr><tr><td>Storage</td><td>Required microSD card for settings, calibrations, help and measurements.</td></tr><tr><td>USB and network</td><td>FS (serial), HS (files), ST-Link (firmware), RJ45 (Ethernet).</td></tr><tr><td>Accessories</td><td>SMA calibration kit with short, load and open. Use the appropriate adapter for ANT.</td></tr><tr><td>Electronics</td><td>STM32F746G-Discovery • Si5351</td></tr></tbody></table><p class="note">Never connect a transmitter to a measuring socket. Stop nearby transmissions before testing an antenna. Discharge static electricity by briefly grounding the centre conductor of the disconnected antenna cable.</p>
+</section>
+<section id="c2"><h2>2 · Your first measurement</h2>
+<ol><li>With power off, insert the microSD card. Connect a 5 V USB charger rated for 1.5 A to charge the battery. The analyser starts on USB or battery power. Wait for the main menu.</li><li>Before changing anything, use <b>Settings</b> → <b>USB Transfer</b> to copy the entire /aa folder to a computer (chapter 10). Allow 15 minutes for warm-up.</li><li>Open <b>Settings</b> then <b>Calibration</b>. Check the correction for your cable. OSL uses three known standards (open, short and load). If missing or stale, follow chapter 12.</li>
+<li>Fit a 50 Ω load where the antenna will go. Return <b>Home</b>. Open <b>Single Freq.</b> and tap <b>Freq</b>. Enter your working frequency, for example 27.200 MHz for CB. Confirm with <b>OK</b>.</li>
+<li>Expect R near 50 Ω, X near zero and SWR near 1. If so, replace the load with the discharged antenna. Read SWR again. Use <b>Sweep</b> to see where it is lowest.</li></ol>
+<p>R is the resistance, in ohms. X is the reactance, the part due to capacitance or inductance. SWR tells you how well the antenna matches the line, with 1 as the ideal value.</p></section>
+<section id="c3"><h2>3 · Main menu and help</h2>
+<h3 id="c3s1">Main menu</h3>
+<p>The starting point of every function. Touch a tile to open it. On measurement screens, the blue <b>Home</b> button at the bottom left brings you back here. <b>Back</b> goes up one level (for example to <b>Settings</b>).</p>
+<h4>The three rows</h4>
+<ul><li><b>Measurement</b>: <b>Single Freq.</b>, <b>Sweep</b>, <b>Multi SWR</b>, <b>Tune SWR</b>, <b>S21 Gain</b>.</li>
+<li><b>Tools</b>: <b>Find Freq.</b>, <b>Quartz</b>, <b>TDR</b>, <b>L/C Meter</b>, <b>Audio DSP</b>.</li>
+<li><b>Setup / Signal Generator</b>: <b>Settings</b>, <b>Snapshots</b>, <b>Voice Keyer</b>, <b>RF Gen.</b>, <b>WSPR/FT8</b>.</li></ul>
+<h4>The bottom bar</h4>
+<ul><li>Left: the network (LAN and the IP address, <b>DHCP...</b> while connecting, or <b>no cable</b>).</li>
+<li>Centre: date and time.</li>
+<li>Right: battery voltage and charge.</li></ul>
+<p>Green buttons run a test. Purple selects a frequency or band. Teal changes the view. Orange stores or recalls data. Look for the blue house to return to the menu. A single bottom bar groups the main controls.</p>
+<h4>Installing help</h4><ol><li>With Ethernet, choose <b>Settings</b> → <b>Update</b> → <b>Check now</b>. Offline, use <b>USB Transfer</b> or a card reader to extract help-en.zip or help-fr.zip at the card root. Use the files supplied with your firmware version.</li><li>Check for /HELP/EN/INDEX.TXT or /HELP/FR/INDEX.TXT. Choose the language in <b>Settings</b> → <b>Help</b>. The controls stay in English.</li></ol>
+<h4>Using the help</h4>
+<div class="pair"><figure><img src="img-2.4.6/languages.png" alt="Two help languages are installed." /><figcaption>Two help languages are installed.</figcaption></figure><div><p>Tap <b>?</b> beside <b>Home</b> or Back for the current page. <b>Close</b> takes you back. In <b>Settings</b> &gt; <b>Help</b> use <b>Open help</b> for the index.</p></div></div>
+<ul><li>&lt; and &gt; turn the pages when a help text is long.</li>
+</ul>
+</section>
+<section id="c4"><h2>4 · Measuring an antenna</h2>
+<h3 id="c4s1">Single Freq.: measurement at one frequency</h3>
+<div class="pair"><figure><img src="img-2.4.6/single.png" alt="At 870 MHz the load is slightly capacitive." /><figcaption>At 870 MHz the load is slightly capacitive.</figcaption></figure><div><p>Impedance Z describes opposition to alternating current. R is its resistive part and X its reactive part.</p></div></div>
+<p>Continuously shows, at one frequency, the SWR, the resistance R and reactance X, the equivalent inductance or capacitance, |Z| and the cable loss (MCL).</p>
+<p>The Smith chart shows impedance as a point. The centre means a match. Read MCL as a cable loss estimate only with a fully reflecting end.</p>
+<h4>How to use it</h4>
+<ul><li>The top row shifts the frequency by ±10 kHz, ±100 kHz or ±500 kHz.</li>
+<li><b>Freq</b> opens the window to choose a frequency.</li>
+<li>Touching the values switches between the series and parallel equivalent circuits.</li>
+<li><b>LC match</b> (or touching the Smith chart) computes the two L-C networks that bring the impedance to 50 ohms.</li>
+<li>The small curve at the bottom plots the SWR over ±500 kHz around the frequency.</li>
+<li><b>Snapshot</b> saves the screen to the microSD card.</li>
+<li><b>Cable</b> opens the cable page: velocity factor and stubs.</li></ul>
+<h4>The top right corner</h4>
+<ul><li><b>Signal OK</b>: the measuring signal is received.</li>
+<li><b>OSL: A, OK</b>: calibration set A is valid.</li>
+<li><b>HW cal: OK</b>: the hardware calibration is present.</li></ul>
+<h4>Tips</h4>
+<ul><li>A positive reactance X is inductive, a negative one capacitive.</li>
+<li>For an antenna, look for the frequency where X crosses zero: that is resonance.</li>
+<li>Above 200 to 300 MHz the device uses harmonics: the measurement is less accurate.</li></ul>
+<h3 id="c4s2">Choosing the frequency</h3>
+<div class="pair"><figure><img src="img-2.4.6/pad.png" alt="The underline marks the digit being edited." /><figcaption>The underline marks the digit being edited.</figcaption></figure><div><p>Check the units and span before confirming. The span is the width of the frequency interval.</p></div></div>
+<ul><li>Type the frequency on the keypad. &lt; and &gt; move the cursor in the number.</li>
+<li>&lt;&lt; and &gt;&gt; change the sweep span.</li>
+<li>The 160 to 70cm buttons choose an amateur band.</li>
+<li>-10 M to +10 M shift the frequency.</li>
+<li><b>OK</b> confirms, <b>Cancel</b> discards.</li></ul>
+<h3 id="c4s3">Sweep</h3>
+<div class="twins"><div class="pair"><figure><img src="img-2.4.6/sweep.png" alt="The minimum is 1.32 at 111.250 MHz." /><figcaption>The minimum is 1.32 at 111.250 MHz.</figcaption></figure><div><p>Read the box for bandwidth. Here the interval below SWR 2 is 17.934 MHz. A narrow dip needs a closer scan. Return loss in dB increases as the match improves.</p></div></div>
+<div class="pair"><figure><img src="img-2.4.6/ref.png" alt="The grey trace is the earlier sweep." /><figcaption>The grey trace is the earlier sweep.</figcaption></figure><div><ol><li>Run <b>Scan</b>. Tap <b>Ref</b>. Adjust the antenna without changing the range.</li>
+<li>Run <b>Scan</b> again. Compare the positions and depths of the two dips.</li></ol></div></div>
+</div><p>Plots a quantity over a frequency range: SWR, R and X, |Z|, return loss or Smith chart.</p>
+<h4>How to use it</h4>
+<ul><li>Touch the top of the graph to choose the range: an amateur band, or a centre and a span.</li>
+<li>Touch the middle of the graph to change the type of graph.</li>
+<li>&lt; and &gt; move the cursor. Its values are shown below the graph.</li>
+<li>After each sweep the cursor goes to the lowest SWR (setting <b>Cursor on min. SWR</b>, in <b>Configuration</b> &gt; <b>Screen and sound</b>). In <b>Auto</b> mode, a cursor moved with &lt; &gt; stays where you put it until the next <b>Scan</b>.</li>
+<li><b>Z-</b> and <b>Z+</b> zoom in frequency.</li>
+<li><b>Ref</b> (left) freezes the curve in grey. Tune, sweep again and compare. Touch <b>Ref</b> again to clear it. The grey curve shows only on the same range.</li>
+</ul>
+<h4>The box at the top right</h4>
+<ul><li>The lowest SWR and its frequency, and Q, the quality factor of the antenna.</li>
+<li><b>SWR&lt;2</b> and <b>SWR&lt;1.5</b>: width of the band where the SWR stays below 2 (or 1.5) around the dip. "&gt;" means the curve leaves the screen first: zoom out (<b>Z+</b>) to read the whole width.</li>
+<li>Q comes from the width at SWR 2 (or 1.5): high Q = narrow band (short or loaded antenna), low Q = wide band.</li></ul>
+<h4>Orange marks on the axis</h4>
+<p>Small orange marks at the top and bottom of the graph show where the generator changes harmonic (Si5351 limit, then 3 times it). The change of harmonic can cause a small step in the trace.</p>
+<h4>The bottom bar</h4>
+<ul><li><b>Scan</b> makes one sweep.</li>
+<li><b>Auto</b> sweeps continuously (red frame). Touch <b>Auto</b> or <b>Scan</b> to stop.</li>
+<li><b>Type</b> changes the type of graph, like the middle of the graph.</li>
+<li><b>Log</b> / <b>LogLog</b> changes the SWR scale.</li>
+<li><b>Load</b> / <b>Store</b>: in <b>Load</b>, <b>M1</b>, <b>M2</b>, <b>M3</b> recall a stored sweep. In <b>Store</b> (red frame), they store the sweep on screen.</li>
+<li><b>Snap</b> saves the screen and the measurement file (<b>Touchstone .s1p</b>).</li></ul>
+<h4>Tip</h4>
+<p>To tune an antenna, sweep the whole band and find the SWR dip: if it is too low in frequency, the antenna is too long.</p>
+<h3 id="c4s4">Multi SWR: band sets</h3>
+<p>Checks the SWR over whole bands at once: the bands of a multiband antenna, CB, PMR446, LoRa...</p>
+<h4>Band sets</h4>
+<ul><li><b>Built-in</b> sets: <b>HAM HF</b>, <b>HAM VHF / UHF</b>, <b>HAM LF / MF</b>, <b>CB 27 MHz</b>, <b>PMR / LPD</b>, <b>LoRa / ISM</b>, <b>Marine and Air</b>, <b>Broadcast RX</b>. Bands not allowed everywhere (4 m, CB 80 channels, UK CB, 915 MHz) are off at first.</li>
+<li>The sets are text files on the SD card (/aa/multi/SET01.TXT ...), editable on a computer.</li><li><b>My sets</b> holds up to ten sets of twelve bands each.</li></ul>
+<p>When /aa/multi is first created, the instrument tries to import customised groups into free slots. Look for names ending in (old). Check the start and stop frequencies before use.</p>
+<div class="pair"><figure><img src="img-2.4.6/list.png" alt="View: list shows both extremes." /><figcaption><b>View: list</b> shows both extremes.</figcaption></figure><div><ol><li>Open <b>Band sets</b>. Choose <b>Built-in</b> and select a set. Use <b>Load</b> to measure. Touch a row to skip or restore that band.</li>
+<li>Switch between <b>View: list</b> and <b>View: curves</b>. Check narrow dips with <b>Sweep</b> because 21 samples can miss one.</li></ol></div></div>
+<h4>The screen</h4>
+<ul><li>Each row is a band, from its start to its stop frequency, measured on 21 points.</li>
+<li>Big number: worst SWR in the band. Stars: 5 up to 1.2, 4 up to 1.5, 3 up to 2, 2 up to 3, 1 above 3.</li>
+<li>Curve: SWR across the band (line = SWR 2). Right: best SWR and its frequency.</li>
+<li><b>View: curves</b> (5 bands a page) or list (10 bands a page). The page button is at the top right.</li></ul>
+<div class="pair"><figure><img src="img-2.4.6/sets.png" alt="My sets contains three personal sets here." /><figcaption><b>My sets</b> contains three personal sets here.</figcaption></figure><div><ol><li>Choose <b>Copy to mine</b> on a built-in set or <b>+ New set</b> under <b>My sets</b>. Give it a name (15 characters at most).</li>
+<li>For an existing set, select it. Use <b>Copy</b> for a separate version or <b>Delete</b> and confirm to remove it.</li></ol></div></div>
+<div class="pair"><figure><img src="img-2.4.6/edit.png" alt="Two bands are off. Three are on." /><figcaption>Two bands are off. Three are on.</figcaption></figure><div><ol><li>Use <b>Rename</b> to change the set name in <b>Edit</b>. Use <b>+ Add band</b> or <b>+ From built-in</b>. Enter <b>Name</b> (10 characters), <b>Start MHz</b> and <b>Stop MHz</b>. Use <b>On</b> or <b>Off</b> to keep a row, <b>Del</b> to remove it.</li>
+<li>Choose <b>OSL: any</b> to leave the current calibration alone or select a file for this set. <b>Save</b> then <b>Load</b>. Check that the selected file exists before trusting the result.</li></ol></div></div>
+<h4>Saved check</h4>
+<div class="pair"><figure><img src="img-2.4.6/reference.png" alt="The date and previous worst value sit below the stars." /><figcaption>The date and previous worst value sit below the stars.</figcaption></figure><div><ol><li>Set the clock. Wait for all wanted bands to finish. Tap <b>Save check</b> and confirm. Look for <b>Check saved</b>.</li>
+<li>Only active, measured bands get new values. The set has one date. Orange means the worst SWR rose by more than 0.1. Check connections before replacing the reference.</li></ol></div></div>
+<p>The grey curve is the saved check. Compare it with the live curve before replacing it.</p><h3 id="c4s5">Tune SWR: tuning by ear</h3>
+<div class="pair"><figure><img src="img-2.4.6/tune.png" alt="At 870 MHz the suggested increase is about 2.2%." /><figcaption>At 870 MHz the suggested increase is about 2.2%.</figcaption></figure><div><ol><li>Tap <b>Set Frequency</b> and enter your target. Choose a sound direction.</li>
+<li>Adjust in small steps. Check the dip with <b>Sweep</b> before cutting wire. Minimum SWR and zero reactance can occur at different frequencies.</li></ol></div></div>
+<p>For tuning an antenna or an antenna tuner without looking at the screen.</p>
+<h4>How to use it</h4>
+<ul><li>A bar follows the SWR and a tone is played.</li>
+<li>The sound button has three states, touch it to change: <b>Sound Down</b> (the lower the SWR, the lower the tone), <b>Sound Up</b> (the lower the SWR, the higher the tone, like a metal detector), <b>Sound Off</b>.</li>
+<li>With sound enabled, the tone plays continuously unless you select <b>SWR &gt; 2.0</b> or <b>SWR &gt; 3.0</b>. It then sounds only above that threshold. Tap the selected button again to remove the threshold.</li></ul>
+<h4>Shorten or lengthen</h4>
+<p>Every few seconds the analyser makes a small sweep of ±10 % around the frequency and shows, at the bottom of the screen:</p>
+<ul><li>the resonance frequency (where the SWR is lowest) and its SWR</li>
+<li><b>SHORTEN</b> if the resonance is below the frequency: the antenna is too long</li>
+<li><b>LENGTHEN</b> if the resonance is above: the antenna is too short</li>
+<li><b>On frequency</b> when it is within 0.25 %.</li></ul>
+<p>The percentage is about how much to change the length of the radiating wire (a 1 % lower frequency means about 1 % too long). Change a little, wait for the next search, and start again. "<b>Resonance below</b> / above" means it is outside the scanned range, limited by the instrument band. The percentage shown at a band edge uses the actual range. "<b>No clear dip</b>" means the minimum SWR exceeds 8 or the smoothed SWR varies by less than 0.10. No advice is given.</p>
+<p>The search does not use the sign of X, which depends on the coax length.</p>
+</section>
+<section id="c5"><h2>5 · Cables and faults</h2>
+<h3 id="c5s1">Cable and stubs</h3>
+<div class="pair"><figure><img src="img-2.4.6/cable.png" alt="Lengths at 870 MHz for a velocity factor of 0.66." /><figcaption>Lengths at 870 MHz for a velocity factor of 0.66.</figcaption></figure><div><p>The velocity factor is speed in the cable divided by speed in vacuum. A stub is a short section of line used for tuning or filtering.</p></div></div>
+<p>From <b>Single Freq.</b>, touch <b>Cable</b>. Measures the velocity factor (VF) of a coax and gives the length of a 1/4 or 1/2 wave stub.</p>
+<h4>Velocity factor</h4>
+<ol><li>Cut a piece of the coax, measure its length, leave the far end open (nothing on it).</li>
+<li>Connect it to ANT and touch <b>Measure VF</b>, then type the length in cm.</li>
+<li>The analyser looks for the first frequency where the cable is 1/4 wave long (lowest |Z|) and computes VF.</li>
+<li><b>Save VF</b> keeps it: it is then used here, by <b>TDR</b> and for the cable length removed from the measures. <b>Enter VF</b> types a value from the datasheet (66 % for solid PE, about 80 % for foam).</li></ol>
+<h4>Stubs</h4>
+<ul><li>The right card gives, at the frequency of <b>Single Freq.</b>, the length of a 1/4 wave and a 1/2 wave stub in this coax, and the 1/4 wave in air.</li>
+<li><b>Frequency</b> changes it.</li>
+<li><b>Check 1/4</b> or <b>Check 1/2</b>: connect the stub you cut, far end open, and touch the button. The analyser finds its resonance and says how much to cut, or how much it is too short. Cut a little at a time.</li></ul>
+<h4>Good to know</h4>
+<ul><li>The measures are at the calibration plane: the cable length of <b>Kit and cable</b> is not applied here.</li>
+<li>Leave extra length for trimming.</li>
+<li>A 1/4 wave stub open at the end is a short circuit at its frequency. Shorted at the end, it is an open circuit.</li></ul>
+<p><b>Measure VF</b> accepts a sample length of 5 to 99 999 cm. <b>Enter VF</b> accepts 1 to 100%. For 0.66 enter 66.</p>
+<div class="pair"><figure><img src="img-2.4.6/check.png" alt="This quarter-wave stub is 1.3 cm too short." /><figcaption>This quarter-wave stub is 1.3 cm too short.</figcaption></figure><div><p>Do not trim this example. Start with a longer piece. A dip above the target means the stub needs more length.</p></div></div>
+<h3 id="c5s2">Electrical length and compensation</h3>
+<ol><li>Connect a short, low-loss open cable in <b>Single Freq.</b> Read <b>Line</b> in degrees when the reflected amplitude ratio exceeds 0.9. The angle repeats every 180°.</li>
+<li>For measurements through extra cable, set its velocity factor. Enter only the extra length in cm under <b>Settings</b> &gt; <b>Calibration</b> &gt; <b>Kit and cable</b> &gt; <b>Cable length</b>. <b>Save</b>. Use zero if OSL already includes this cable.</li></ol>
+<h3 id="c5s3">TDR: time domain reflectometry</h3>
+<p>Computes the time response of a cable: you can read its length and the position of a fault (short, break, damaged connector). The right-hand scale gives the impedance met along the line.</p>
+<h4>How to use it</h4>
+<ol><li>Open <b>TDR</b>. Set <b>Chg.Vf</b> before scanning. Select a distance longer than the cable.</li>
+<li>Tap <b>Scan</b>. Read the distance at the cursor. Compare it with the known end position to distinguish an earlier fault.</li></ol>
+<ul><li>10m, 50m, 150m, 300m: maximum length analysed.</li>
+<li>The arrows on the edges of the graph move the cursor.</li>
+<li><b>Variant</b> changes the display, <b>Save</b> saves the screen.</li></ul>
+<h4>Reading the curve</h4>
+<ul><li>Open end: the curve goes up towards high impedance.</li>
+<li>Short: it goes down towards 0.</li>
+<li>The cursor gives the distance to the fault.</li></ul>
+<p>The step curve shows how impedance changes along the cable. The analyser adds the reflections in order of arrival to show the response to a step in voltage. For <b>Line Z0</b>, leave the far end open. The analyser searches up to 150 MHz for the quarter-wave point and estimates the characteristic impedance from the reactance at half that frequency. Check the length against the velocity factor you entered.</p></section>
+<section id="c6"><h2>6 · Transmission and gain</h2>
+<h3 id="c6s1">S21 Gain: transmission measurement</h3>
+<p>Measures the gain or loss between the ANT socket (output) and the VNA socket (input): filter, attenuator, amplifier. The scale is in dB.</p>
+<p class="note">Check the socket wiring first. Some boards use S2 as the source. Never feed an active output into another output. The <b>Att</b> setting only changes the display. Fit a real attenuator before applying power.</p>
+<h4>How to use it</h4>
+<ol><li>Calibrate once: <b>Settings</b> &gt; <b>Calibration</b> &gt; <b>|S21| Gain Calibration</b>, with ANT and VNA joined by a short cable.</li>
+<li>Put the device to measure between ANT and VNA.</li>
+<li><b>Freq</b> sets the range, <b>Scan</b> measures, <b>Auto</b> repeats the measurement.</li>
+<li><b>Zoom -</b> and <b>Zoom +</b> change the scale, <b>Snap</b> saves the screen.</li></ol>
+<p>With the through connection expect about 0 dB. A passive filter normally reads below zero. A 6 dB loss gives about −6 dB.</p>
+<h4>Measuring an amplifier: the attenuator setting</h4>
+<p>Check the input rating of your board. If you cannot verify it, do not connect an amplifier. Fit the attenuator between the amplifier and the receiving port.</p>
+<ul><li>Touch "<b>Att</b>" at the top of the S21 screen and choose 0, 6, 10, 20, 30, 40 or 60 dB (any value from 0 to 60 in <b>Settings</b> &gt; <b>Configuration</b> &gt; <b>Tools and files</b> &gt; <b>S21 attenuator</b>).</li>
+<li>The analyser adds it back: the screen shows the real gain of the amplifier.</li>
+<li>"<b>Att</b> xx dB" appears at the top of the S21 screen, and the dB scale moves up to match.</li>
+<li>Set it back to 0 dB when there is no attenuator, or the readings will be too high.</li>
+</ul>
+</section>
+<section id="c7"><h2>7 · Finding signals and testing components</h2>
+<h3 id="c7s1">Find Freq.: find a frequency</h3>
+<div class="pair"><figure><img src="img-2.4.6/find.png" alt="No signal in the selected range." /><figcaption>No signal in the selected range.</figcaption></figure><div><ol><li>Connect a small receiving antenna. For a radio test keep the transmitter several metres away. Never use a direct cable.</li>
+<li>For PMR446 tap <b>Band set</b>, choose <b>PMR / LPD</b> and tap <b>Search</b>. Read the channel and frequency.</li></ol></div></div>
+<p>The analyser works as a receiver: it finds the strongest signal on its RF socket and shows its frequency, the band or channel (CB, PMR446, LPD433...) and its level.</p>
+<h4>Three searches (left, tap = search)</h4>
+<ul><li><b>My range</b> searches the displayed interval. Use <b>Set range</b> to enter the start or centre and the span, including VHF and UHF.</li>
+<li><b>Band set</b>: each enabled band of a <b>Multi SWR</b> set (<b>PMR / LPD</b>, <b>HAM VHF / UHF</b>, CB, your sets...). Keeps the strongest signal.</li>
+<li><b>All HF</b>: 0.5 to 30 MHz.</li></ul>
+<h4>Bottom buttons</h4>
+<ul><li><b>Repeat</b>: searches again one second after each pass. Tap <b>Repeat</b> again to stop.</li>
+<li><b>Show spectrum</b>: draws the range as a curve, the peak is marked. <b>Show number</b> comes back.</li>
+<li><b>Self-test</b> generates an internal signal at 3.5 MHz. Select <b>All HF</b> and expect about 3.500 MHz. Switch the test off afterwards.</li></ul>
+<div class="pair"><figure><img src="img-2.4.6/spectrum.png" alt="The 3.5 MHz test signal appears at the left edge." /><figcaption>The 3.5 MHz test signal appears at the left edge.</figcaption></figure><div><p><b>My range</b> starts at 3.5–3.9 MHz on a fresh card. The bounds are saved in /aa/findfreq.txt in Hz. <b>Band set</b> skips disabled bands, bands ending below 0.5 MHz and bands starting above the configured limit. For a channel narrower than 20 kHz it searches ±10 kHz about the centre.</p></div></div>
+<h4>Limits</h4>
+<ul><li>Below about -40 dBm: <b>No signal found</b>.</li>
+<li>Use the uncalibrated level only for comparisons.</li>
+<li>Above about 200 MHz the analyser is less sensitive and can now and then show a wrong frequency.</li>
+<li>If every result is off by the same amount (for example two PMR channels), trim the crystal: <b>Settings</b> &gt; <b>Calibration</b> &gt; <b>Frequency calibration</b>. While it was never done, a reminder shows once per start.</li></ul>
+<h3 id="c7s2">Quartz: crystal parameters</h3>
+<p>Measures the equivalent circuit of a crystal: series Fs and parallel Fp frequencies, motional capacitance Cs, inductance Ls, resistance Rs, quality factor Q and parallel capacitance C0.</p>
+<h4>How to use it</h4>
+<ol><li><b>Set Frequency</b>: type the approximate crystal frequency.</li>
+<li><b>Calibrate OPEN</b>: with the holder empty, the device measures the stray capacitance of the fixture.</li>
+<li>Insert the crystal, then <b>Start</b>.</li>
+<li>Touch the screen to go from the first measurement (±500 kHz) to the fine one.</li></ol>
+<h4>Tip</h4>
+<p>A short fixture, always the same, gives repeatable results. Run <b>Calibrate OPEN</b> again if you change the holder.</p>
+<p>Fs is the series resonance and Fp is the parallel resonance. The analyser estimates each crossing of zero reactance between samples. If the fine scan misses a crossing, check the holder and centre frequency.</p>
+<h3 id="c7s3">L/C Meter: coils and capacitors</h3>
+<p>Measures a coil or a capacitor connected to the socket or to the L/C probe, at a test frequency chosen in the top row (0.1 to 25 MHz).</p>
+<h4>Calibrating the probe (once)</h4>
+<ol><li>Short at the end of the probe: <b>SET SHORT</b>.</li>
+<li>50 ohm resistor: <b>SET LOAD</b>.</li>
+<li>Probe open: <b>SET OPEN</b>.</li>
+<li>Then <b>Apply &amp; Save</b>. Look for <b>Probe cal: OK</b>.</li></ol>
+<h4>Measuring</h4>
+<ul><li><b>Mode L/C</b> chooses inductance or capacitance.</li>
+<li><b>Probe Prior</b> and <b>Probe Next</b> choose the probe: one calibration set per probe.</li>
+<li><b>Snapshot</b> saves the screen.</li></ul>
+<h4>Tip</h4>
+<p>Choose a test frequency where the reactance of the part stays moderate (a few ohms to a few hundred ohms): that is where the measurement is most accurate. E gives an indication of the measurement quality.</p>
+</section>
+<section id="c8"><h2>8 · Listening and recording</h2>
+<h3 id="c8s1">Audio DSP</h3>
+<p>Digital audio filter for receiving: the sound coming into the board is filtered and sent to the headphone socket. Spectrum and waterfall are shown at the top.</p>
+<ol><li>Start with <b>Pass through</b>. Listen at low volume. For Morse, select <b>BPF(50Hz)</b>. Compare with <b>BPF(100Hz)</b> or <b>BPF(150Hz)</b> if the signal drifts.</li>
+<li>Adjust the centre until the tone is clear. Use <b>Save Config</b> to retain the settings.</li></ol>
+<ul><li><b>User Filter</b>: custom filter.</li>
+<li><b>Fine Tune -1Hz</b> / <b>Fine Tune +1Hz</b> moves the filter centre.</li>
+</ul>
+<p>Open <b>Audio DSP</b> and start network audio from the computer to hear the filtered signal. Return to the main menu for remote antenna measurements.</p>
+<h3 id="c8s2">Voice Keyer</h3>
+<p>Message recorder for transmitting (CQ calls, contests): fourteen slots, playback with PTT control and automatic repeat.</p>
+<p class="note">PTT keys the transmitter. Test playback with <b>PTT Control</b> off and repeat disabled. Check levels before connecting a radio.</p>
+<ol><li>Select an empty slot. Tap <b>Record</b>, speak and tap <b>STOP</b>.</li>
+<li>Tap <b>Play</b>. Check the message in the headphones before enabling <b>PTT Control</b>.</li></ol>
+<ul><li><b>PTT Control</b> enables the transmit line during playback.</li>
+<li><b>Repeat</b> and <b>Repeat Interval</b> set the repeat: touch the bar to change the interval.</li>
+<li><b>Record Vol</b> and <b>Play Vol</b>: touch the bars to set the levels.</li>
+<li><b>Save Config</b> saves the settings.</li></ul>
+<h4>Wiring</h4>
+<p>Audio in and out are the audio sockets of the board. PTT is output PB4.</p>
+</section>
+<section id="c9"><h2>9 · Generating signals and using beacons</h2>
+<p class="note">Use a suitable dummy load for tests. To transmit on air, you need a licence for the band and a low-pass filter to suppress harmonics. Check the frequency and clock first.</p>
+<h3 id="c9s1">RF Generator</h3>
+<p>Turns the device into a signal generator (square wave, rich in harmonics).</p>
+<h4>How to use it</h4>
+<ul><li>The buttons on the right change the frequency by ±10 Hz up to ±0.5 MHz.</li>
+<li><b>Frequency</b> opens the keypad to type the frequency.</li>
+<li><b>AM</b> modulates the signal at 500 Hz, <b>FM</b> shifts it by ±150 Hz. Touching the screen stops the modulation.</li>
+<li>The left side shows the raw measurements and whether the signal is present.</li>
+<li><b>Home</b> stops the generator.</li></ul>
+<h4>Caution</h4>
+<p>The signal is a square wave: filter it before feeding a sensitive receiver or an antenna.</p>
+<h3 id="c9s2">WSPR / FT8: beacon</h3>
+<p>Very low power transmitter for the <b>WSPR</b>, <b>FT8</b>, <b>FT4</b> and <b>JT65</b> digital modes.</p>
+<h4>How to use it</h4>
+<ul><li>Choose the mode at the top.</li>
+<li><b>Prior Band</b> and <b>Next Band</b> change band. <b>AF -10Hz</b> / <b>AF +10Hz</b> sets the audio frequency.</li>
+<li>Touch <b>CALL SIGN</b>, <b>LOCATION</b> and dBm to enter the call sign, locator and reported power.</li>
+<li><b>Manual Send</b> transmits once, <b>RTC Send</b> on the time slots, <b>Continuous TX</b> in a loop.</li>
+<li><b>Save Config</b> saves the settings.</li></ul>
+<h4>Good to know</h4>
+<ul><li>An exact clock is essential: set it in <b>Settings</b> &gt; <b>Date/Time</b> (<b>Set by NTP</b>).</li>
+</ul>
+</section>
+<section id="c10"><h2>10 · Snapshots and microSD files</h2>
+<h3 id="c10s1">Snapshots</h3>
+<p>Lists the screenshots saved on the microSD card.</p>
+<h4>How to use it</h4>
+<ul><li>Touch a name, or use <b>Up</b> and <b>Down</b>, to select it.</li>
+<li><b>Show</b> displays the screenshot, <b>Delete</b> removes it.</li>
+<li><b>Next Page</b> goes to the next page.</li>
+</ul>
+<h4>Good to know</h4>
+<p>The format (BMP or PNG) is set in <b>Configuration</b> (<b>Snapshot format</b>). To copy screenshots to a computer: card reader or <b>Settings</b> &gt; <b>USB Transfer</b>.</p>
+<table><tbody><tr><td>/aa/snapshot</td><td>Images and <b>Sweep</b> data. A <b>Touchstone .s1p</b> file contains the reflection measurement for plotting on a computer.</td></tr>
+<tr><td>/aa/osl • /aa/oslbak</td><td>OSL files and backups. Copy all of /aa to preserve settings too.</td></tr>
+<tr><td>/aa/recplay</td><td>Voice recordings. Keep /aa/recplay.bin with them.</td></tr>
+<tr><td>/aa/multi</td><td>SET01.TXT to SET10.TXT. Leave STATE.TXT to the instrument.</td></tr></tbody></table>
+<h3 id="c10s2">Editing a personal set</h3>
+<ol><li>Back up the card. Open a copy of a set in a plain text editor. Use a decimal point in MHz. The last field switches the band on (1) or off (0).<pre>name=VHF
+osl=A
+band=2 m;144;146;1</pre>
+</li><li>Omit osl=A if no file is tied to the set. Remove obsolete check= and ref= lines when changing bands. Each ref= belongs to the preceding band and stores worst, best, best frequency and 21 samples.</li>
+<li>Save under the original file name. Eject the card safely. Reload the set and check both limits.</li></ol>
+<h3 id="c10s3">USB Transfer</h3>
+<div class="pair"><figure><img src="img-2.4.6/usb.png" alt="The green outline marks HS." /><figcaption>The green outline marks HS.</figcaption></figure><div><p>Open <b>Settings</b> → <b>USB Transfer</b>. Measurements pause while the computer uses the card.</p></div></div>
+<ol><li>The drawing shows the sockets on the front edge of the case. Plug a USB cable into the USB HS socket (framed in green), not into FS nor ST-Link.</li>
+<li>Tap <b>Start USB</b>. While the screen says <b>Waiting for the computer</b>, check the cable and the port.</li>
+<li>When it says <b>Connected</b>, the drive is on the computer: copy the help (HELP folder), get the snapshots and the .s1p files, back up the calibration (aa folder).</li>
+<li>First eject the drive on the computer, then tap <b>Done</b>.</li>
+<li>The analyser takes its SD card back and reads the configuration, the calibration and the help again. No restart.</li></ol>
+<h4>The other sockets</h4>
+<ul><li>ST-Link (mini-USB): firmware update, with pyOCD or the web flasher.</li>
+<li>USB FS: serial port for VNA programs (NanoVNA-Saver, AA-600 programs), no driver needed. It answers when the main menu is shown.</li></ul>
+</section>
+<section id="c11"><h2>11 · Settings and instrument checks</h2>
+<h4>Settings menu</h4><div class="pair"><figure><img src="img-2.4.6/settings.png" alt="The calibration tile shows the active file." /><figcaption>The calibration tile shows the active file.</figcaption></figure><div><p>Choose <b>Configuration</b> for daily use. Open <b>Calibration</b> for the kit, cable and hardware. <b>Date/Time</b>, <b>Battery</b> and <b>Update</b> are under <b>Device</b>. <b>Info</b>, <b>USB Transfer</b> and <b>Help</b> are under <b>Information</b>.</p></div></div>
+<h3 id="c11s1">Configuration</h3>
+<div class="pair"><figure><img src="img-2.4.6/config.png" alt="Orange indicates a change from the factory value when present." /><figcaption>Orange indicates a change from the factory value when present.</figcaption></figure><div><p><b>Screen and sound</b> controls <b>Beep</b>, <b>Cursor on min. SWR</b> and <b>Sleep after</b>. <b>Measurement</b> sets <b>Reference Z0</b>, averaging, start or centre entry, return loss and automatic sweep speed. <b>Tools and files</b> controls S21 speed and attenuation, <b>TDR</b> velocity and file formats.</p></div></div>
+<h4>How to use it</h4>
+<ul><li>Each line says what the setting does. The &lt; and &gt; arrows change the value. Keep a finger on an arrow to go faster.</li>
+<li>Under the value, def. is the factory value. A changed value is shown in orange.</li>
+<li><b>&lt; Page</b> and <b>Page &gt;</b> go through the pages: <b>Screen and sound</b> (<b>Beep</b> first), <b>Measurement</b>, <b>Tools and files</b>.</li>
+<li>The same window also opens from <b>Calibration</b> &gt; <b>Kit and cable</b> (one page: kit, cable, file) and from <b>Expert...</b> &gt; <b>Hardware values</b> (Si5351, bridge, band limits, serial port).</li></ul>
+<h4>Buttons</h4>
+<ul><li><b>Save</b> keeps the changes. <b>Back</b> forgets them.</li>
+<li><b>Reset</b> puts back the factory values: of this page, or of all the settings. <b>Calibration files</b>, the clock and the battery calibration are kept. Press <b>Save</b> to apply.</li>
+<li>Some hardware values restart the device when saved.</li></ul>
+<p>More scans take longer. The analyser sorts the readings and finds the middle one (the median). It discards unusually distant readings using a three-sigma limit, then averages the rest.</p><h3 id="c11s2">Date / Time</h3>
+<p>NTP is the network clock service. Use <b>Time zone</b> to set the UTC offset in 15-minute steps (−12 to +14 hours) and set <b>Summer</b> to <b>Europe</b>, <b>N. America</b> or <b>none</b> before synchronising. Automatic mode retries failed requests and synchronises daily.</p>
+<ul><li><b>Set by NTP</b> sets the clock from the Internet (network connected).</li>
+<li><b>Set manually</b> opens the keypad to type the date and time.</li>
+<li>The box at the bottom sets the clock automatically by NTP when the network is connected.</li>
+</ul>
+<p>The clock chip on the RF board keeps the time, powered by battery B1 when the analyser is off. If this chip has lost all power, firmware 2.4.7 restarts it at power-on with the last known date. Then set the time by NTP or by hand.</p>
+<p>An exact clock is essential for <b>WSPR</b> and <b>FT8</b>.</p>
+<h3 id="c11s3">Battery</h3>
+<p>Sets the battery display in the status bar.</p>
+<ul><li><b>Show battery voltage</b>: <b>On</b> or <b>Off</b>.</li>
+<li><b>Full battery</b>: voltage shown as 100 % (LiPo: 4.20 V). <b>Empty battery</b>: voltage shown as 0 % (LiPo: 3.30 V).</li>
+<li>The &lt; and &gt; arrows change a value. Keep a finger on an arrow to go faster. def. is the factory value, a changed value is orange.</li>
+<li>To calibrate: charge the battery fully, then tap <b>Set as full</b>. The reading becomes <b>Full battery</b>.</li>
+<li><b>Save</b> keeps the changes, <b>Back</b> forgets them. <b>Reset</b> puts back the factory values (the calibration factor is kept).</li></ul>
+<h3 id="c11s4">Info</h3>
+<h4>Pages (Next page)</h4>
+<ul><li><b>Firmware</b>: version and commit (the exact source it was built from). The build date is in the saved report.</li>
+<li><b>Hardware</b>: processor board (STM32F746 Discovery), RF board revision (typed by you, see RF board), <b>Si5351 crystal</b> set in <b>Hardware values</b>, frequency band, clock. The <b>Clock</b> line shows <b>clock chip</b>, or <b>internal (no clock chip)</b> when the clock chip is not detected.</li>
+<li>SD card: size, free space, /aa folder (settings and calibrations), help pages.</li>
+<li><b>Calibration</b>: hardware calibration and its two copies (previous, first), OSL file in use with its name and date, S21.</li>
+<li><b>Status</b>: Ethernet and address, USB serial port, time source, battery voltage, processor temperature, I2C recoveries, uptime (orange during the first 15 minutes: the analyser is still warming up, wait before calibrating).</li></ul>
+<h4>Save to SD</h4>
+<p>Save the report as INFO1300.TXT at the card root. Remove identifiers before sharing.</p>
+<h4>Reading the values</h4>
+<ul><li>Orange or red: something to check (no calibration, other hardware, RF board not entered...).</li>
+<li>I2C recoveries: the bus of the Si5351, codec and touch screen was blocked and freed again. A few are harmless. A number that keeps growing points to a bad contact or interference.</li>
+<li>CPU temperature: the chip, not the room. 40 to 60 °C is normal in the box.</li>
+<li>Battery: the voltage seen by the analyser. On USB power without battery it means nothing.</li></ul>
+<h4>RF board</h4>
+<p>The analyser cannot read the revision of its RF board: touch <b>RF board</b> to see how to find it and type it once. It is kept in /aa/rfboard.txt.</p>
+<h3 id="c11s5">Finding the RF board revision</h3>
+<p>Several RF boards are sold under the same name, and they do not all behave the same way (crystal, second port, S21 direction). The analyser cannot read which one it has: look at it once and type the marking.</p>
+<h4>Open the box</h4>
+<p>Switch off and unplug the analyser. The RF board is the small board with the RF sockets, plugged on top of the STM32F746 Discovery board (the one with the screen).</p>
+<h4>1. The marking</h4>
+<p>Look for the name printed on the RF board, on the top or the bottom side, for example Mini1300-V11. Type it exactly in <b>Info</b> &gt; <b>RF board</b> &gt; <b>Enter</b>.</p>
+<h4>2. The Si5351 and its crystal</h4>
+<ul><li>Find the Si5351 chip: a small 10-pin chip near the crystal, often named U4 on the board.</li>
+<li>Next to it, the crystal (often Y1). Its frequency is written on it, for example 27.000 or 25.000.</li>
+<li>It must match <b>Calibration</b> &gt; <b>Expert...</b> &gt; <b>Hardware values</b> &gt; <b>Si5351 crystal</b>. If not, every frequency is wrong.</li></ul>
+<h4>3. The second coax (S2)</h4>
+<p>Some boards have a second coax cable or socket (S2). Follow it with your eyes: on some boards (seen on a V11) it goes, through a capacitor, to an output of the Si5351. S2 is then a signal source: the device under test is fed from S2 for S21 measurements. Write down where it goes.</p>
+</section>
+<section id="c12"><h2>12 · Choosing and checking a calibration</h2>
+<h3 id="c12s1">Calibration</h3>
+<div class="pair"><figure><img src="img-2.4.6/calibration.png" alt="The orange line asks for more warm-up time." /><figcaption>The orange line asks for more warm-up time.</figcaption></figure><div><p>Open <b>Settings</b> → <b>Calibration</b>. Allow 15 minutes for warm-up. Follow the table in order, skipping steps you do not need. After changing band limits, repeat the full calibration.</p></div></div>
+<table><thead><tr><th>Calibration</th><th>Correction</th><th>When to repeat</th></tr></thead><tbody><tr><td><b>Frequency calibration</b></td><td>Si5351 frequency error</td><td>Known channels consistently appear shifted, or the crystal load changed.</td></tr><tr><td><b>HW Calibration</b></td><td>Measuring bridge</td><td>New or repaired board only in normal service.</td></tr><tr><td><b>OSL Calibration</b></td><td>Bridge, connectors and cable up to the standards</td><td>New cable or adapter, changed HW correction or failed load check.</td></tr><tr><td><b>|S21| Gain Calibration</b></td><td>0 dB through reference</td><td>Before the first transmission test and after HW calibration.</td></tr></tbody></table><p>Each tile shows its state. "<b>Not calibrated</b>" is in red. Without an OSL calibration, the measuring screens first show a warning: <b>Go calibrate</b> opens this menu, <b>OK, got it</b> measures anyway.</p>
+<p>A line in orange under the tiles warns when the band limits or the HW calibration changed since the OSL file in use was made (redo the OSL calibration), or when the analyser has been on for less than 15 minutes (let it warm up first: the values drift while it warms).</p>
+<h4>Kit and cable</h4><div class="pair"><figure><img src="img-2.4.6/kit.png" alt="The example uses file A and no extra cable." /><figcaption>The example uses file A and no extra cable.</figcaption></figure><div><p>In <b>Kit and cable</b>, check the actual kit values before scanning. A short joins centre to shield. An open leaves them apart. A load places a known resistance between them.</p></div></div>
+<h3 id="c12s2">Identify a standard</h3>
+<p>Tells you which standard is connected: <b>SHORT</b>, <b>OPEN</b> or <b>LOAD 50 Ohm</b>. Handy when the three standards look alike or their marking is worn.</p>
+<h4>How to use it</h4>
+<ul><li>Screw a standard on ANT, or at the end of the cable you calibrate with.</li>
+<li>The verdict and the drawing appear by themselves, and follow when you swap the standard.</li>
+</ul>
+<h4>What you read</h4>
+<ul><li><b>SHORT</b> (red), <b>OPEN</b> (orange), <b>LOAD 50 Ohm</b> (green).</li>
+<li>"LOAD, about ... Ohm": a resistor, but not 50 Ohm (or the calibration is wrong).</li>
+<li>"<b>Not sure</b>": neither a clear <b>SHORT</b> nor <b>OPEN</b>. Often a long cable or an adapter without calibration, or nothing well screwed.</li>
+<li>The table: R, X and SWR at 3.6, 7.1 and 14.1 MHz. A good LOAD reads about 50 Ohm, X near 0, SWR near 1.0.</li>
+<li>The last line says whether the values use the OSL calibration file in use. Without calibration they are approximate, but the three standards are so different that the verdict stays right.</li></ul>
+<p>The cable length set in <b>Kit and cable</b> is not applied here: the reading is at the calibration plane.</p>
+<h3 id="c12s3">OSL Calibration</h3>
+<div class="pair"><figure><img src="img-2.4.6/osl.png" alt="The selected file will be replaced." /><figcaption>The selected file will be replaced.</figcaption></figure><div><p>Back up the selected file first. <b>Ref: keep</b> preserves the reference. Choose <b>Ref: renew</b> only for a trusted replacement. Check the estimated time per standard and the total before starting.</p></div></div>
+<ol><li>Settings · Select the file (A to P). Measure the load with an ohmmeter. Verify <b>Short</b>, <b>Load</b> and <b>Open</b>. Choose 1, 3 or 5 scans. Tap <b>Start</b>.</li>
+<li>Short circuit · At the end of the measuring cable fit the short. Tap <b>Start</b>. Keep the connector still. Wait for the progress bar to finish. Check the result before <b>Next</b>.</li>
+<li>Open circuit · Fit the open at the same point. Tap <b>Start</b> again. Check that the drawing matches the standard.</li>
+<li>Load · Fit the load and tap <b>Start</b>. Leave it connected for the first check. If a standard appears wrong or contact was lost, check the connector and tap <b>Redo</b>. Choose <b>Keep</b> only after independently checking the standard.</li>
+<li>Contact check · Read R, X and SWR at up to eight frequencies in the band. The first reading uses the load you just defined. Unplug it, reconnect it and tap <b>Measure</b>. Look for stable values before <b>Save</b>. <b>Cancel</b> leaves the stored calibration intact.</li></ol>
+<p>When a comparison is possible, an impedance difference greater than 15% of the declared load triggers a warning. A wrong kit setting can look like a bad load. Correct it only after checking with the meter.</p>
+<p>If the reference is missing, the previous calibration of the file may be used. Without either, check the standards yourself. Use <b>Details</b> to inspect a suspect reading. If reconnecting the load changes the result, clean and tighten the connector and use <b>Redo all</b> before <b>Save</b>.</p>
+<h3 id="c12s4">OSL files (profiles)</h3>
+<div class="pair"><figure><img src="img-2.4.6/files.png" alt="One file per cable or adapter." /><figcaption>One file per cable or adapter.</figcaption></figure><div><p>Open <b>Calibration files</b>. A name helps you find the right measuring plane, the point where you attached the standards.</p></div></div>
+<p>The analyser keeps 16 OSL calibrations, A to P. Give each one a name (the cable, adapter or connector it was made with) to find it again without remembering what each letter holds.</p>
+<h4>The list</h4>
+<ul><li>Each line: the letter, the name, then the date of the calibration.</li>
+<li>White frame and green letter: the file used now for the measurements.</li>
+<li>"<b>other HW</b>": made with another hardware calibration, redo it. "<b>other band</b>": made with another frequency band, it cannot be used.</li>
+<li>Touch a line to choose it, then a button below.</li></ul>
+<h4>Buttons</h4>
+<ul><li><b>Use</b>: measurements use this file from now on.</li>
+<li><b>Rename</b>: name the file (14 characters). An empty name removes it.</li>
+<li><b>Copy</b>: then touch the destination file.</li>
+<li><b>Delete</b>: removes the calibration and its name (asks first).</li>
+</ul>
+<ul><li>The names are in /aa/osl/names.txt (A=NAME, one per line): you can also edit it on a computer.</li></ul>
+<div class="pair"><figure><img src="img-2.4.6/backup.png" alt="Two dated copies are available here." /><figcaption>Two dated copies are available here.</figcaption></figure><div><ol><li>Choose <b>Backup</b> then <b>Save now</b>. Wait for <b>Backup done</b>. Copy /aa to a computer.</li>
+<li>To restore, tap the dated copy and confirm with <b>Restore</b>. This replaces all calibration files. The instrument checks the copy and saves the current state first. It preserves the factory HW copy. On <b>Restore incomplete</b>, check the card and the indicated previous backup before measuring.</li></ol></div></div>
+<h3 id="c12s5">|S21| Gain Calibration</h3>
+<div class="pair"><figure><img src="img-2.4.6/s21-calibration.png" alt="A saved through calibration." /><figcaption>A saved through calibration.</figcaption></figure><div><p>Look for <b>Calibrated</b> and the date. Check the wiring before using <b>Redo</b>. Remove any external attenuator for this step.</p></div></div>
+<ol><li>First use: join ANT and VNA with a short cable, touch <b>Start</b> and wait for the end.</li>
+<li>When finished: remove the cable, <b>S21 Gain</b> is ready.</li>
+</ol>
+<h3 id="c12s6">Frequency calibration</h3>
+<div class="pair"><figure><img src="img-2.4.6/frequency.png" alt="Channel 1 is 446.00625 MHz." /><figcaption>Channel 1 is 446.00625 MHz.</figcaption></figure><div><p>One part per million (ppm) is 1 Hz at 1 MHz. Use a stable, known carrier. Check the reference with a calibrated counter if available. Keep transmitters away from the measuring input.</p></div></div>
+<p>Trims the crystal of the analyser (Si5351) with a signal whose frequency you trust. A crystal is often off by 10 to 50 ppm: at 446 MHz, 46 ppm shifts <b>Find Freq.</b> by about 20 kHz (two PMR channels).</p>
+<p>A zero correction triggers a reminder once per start.</p>
+<h4>How to use it</h4>
+<ol><li><b>Reference, MHz</b>: touch it to type the exact frequency in MHz, or use &lt; and &gt; to pick a <b>PMR446 channel</b> (Channel 1 to 16, 446.00625 to 446.19375 MHz).</li>
+<li>Fit a small antenna. Keep the radio several metres away. Never use a cable.</li>
+<li>Touch <b>Measure</b> and keep transmitting for about 10 seconds, without speaking.</li>
+<li><b>Save</b> keeps the new trim. Then <b>Measure</b> again: the error should be about 0 ppm.</li>
+</ol>
+<p><b>Undo</b> puts back the trim you had when you opened the screen.</p><h4 id="c12s7">Reading the correction</h4>
+<p>The search extends 60 kHz either side of the reference. A low reading calls for a positive change to the crystal setting. <b>Effect</b> shows the expected error on 2 m and 70 cm.</p><table><thead><tr><th>Example with zero initial trim</th><th>Calculation</th></tr></thead><tbody><tr><td><b>Reference</b></td><td>446 000 000 Hz</td></tr><tr><td><b>Measured</b></td><td>445 980 000 Hz</td></tr><tr><td><b>Error</b></td><td>445 980 000 − 446 000 000 = −20 000 Hz</td></tr><tr><td>ppm</td><td>−20 000 ÷ 446 000 000 × 1 000 000 ≈ −45</td></tr><tr><td><b>Crystal</b></td><td>27 000 000 × 446 000 000 ÷ 445 980 000 ≈ 27 001 211 Hz</td></tr><tr><td><b>Trim</b></td><td>27 001 211 − 27 000 000 = +1 211 Hz</td></tr></tbody></table><p><b>Save</b> stays hidden if readings vary, the absolute error is below 0.3 ppm or above 200 ppm, or the proposed trim exceeds ±32 000 Hz.</p><h4>Good references</h4>
+<ul><li>A PMR446 radio: channels are within about 1 to 2.5 kHz, so the result is right to 2 to 5 ppm. Measure two radios, or two channels: similar results support the correction. Fine for <b>Find Freq.</b></li>
+<li>Better: a calibrated transmitter, a frequency counter on the RF generator, or a known beacon, on an unmodulated carrier.</li></ul>
+<h4>Good to know</h4>
+<ul><li>The trim acts on every frequency of the analyser. For antenna measurements the effect is tiny (a few kHz at 145 MHz).</li>
+<li>The value is also in <b>Expert...</b> &gt; <b>Hardware values</b> &gt; <b>Si5351 correction</b>. 0 means no trim.</li>
+<li>"<b>Too far for a crystal error</b>": over 200 ppm, the reference is probably wrong.</li></ul>
+<h3 id="c12s8">Expert</h3>
+<div class="pair"><figure><img src="img-2.4.6/hardware.png" alt="Hardware values for the synthesiser." /><figcaption><b>Hardware values</b> for the synthesiser.</figcaption></figure><div><p>Check the marked crystal frequency first. Changing <b>Si5351 crystal load</b> calls for a new frequency calibration. Record the original settings before making any change.</p></div></div>
+<p>Open <b>Calibration</b> → <b>Expert...</b> and confirm only if you need the hardware tests or settings.</p><ul><li><b>Hardware values</b>: two pages of settings (<b>Si5351 crystal</b> and correction, band limits, bridge Rm and Radd, serial port). A wrong value gives wrong measures. Some of them restart the device when saved.</li>
+<li><b>Oscillator Test</b>: highest frequency the synthesiser reaches (after a Si5351 change).</li>
+<li><b>IF spectrum (DSP)</b>: spectrum of the two channels received by the measuring board, to check the board.</li></ul>
+<h3 id="c12s9">HW Calibration</h3>
+<div class="pair"><figure><img src="img-2.4.6/hw.png" alt="The current calibration recognises the load." /><figcaption>The current calibration recognises the load.</figcaption></figure><div><p>The bridge compares voltage and current. Changing its correction affects every measurement. Back up your calibration files before servicing the board.</p></div></div>
+<p>Normal users do not need hardware calibration. Choose only the method for your board. The previous correction is saved as errprev.osl and the first copy as errfact.osl.</p><ul><li>On a clone, a copper track joins WORK. Leave it intact. After 15 minutes of warm-up, fit a known 50 Ω load directly to ANT. Tap <b>50 Ohm load</b>. The reading should be near 50 Ω. Otherwise check the load and connector.</li>
+<li>On an original board with a movable JP8 jumper, leave ANT empty. Choose <b>Jumper (orig. EU1KY)</b>. Move JP8 from WORK to HW CAL for the scan.</li></ul>
+<ol><li>Touch <b>Start</b> and leave the load or jumper still. Inspect the result. Out-of-range values block <b>Save</b>. Use <b>Discard</b> if in doubt.</li>
+<li>If the values are plausible, tap <b>Save</b>. Remove the load or return JP8 to WORK. <b>Redo</b> OSL and the S21 calibration.</li>
+</ol><p>To recover the previous correction, tap <b>Restore</b> then <b>Swap</b> when a previous copy exists. Check the load again and redo OSL and S21.</p><h3 id="c12s10">Oscillator Test (Fmax)</h3>
+<p>Finds the highest frequency the Si5351 synthesiser produces directly, then offers to save it.</p>
+<ul><li>Wait for the end of the test: Fosc shows the result.</li>
+<li><b>Save and exit</b> saves the value, <b>Cancel and exit</b> discards it.</li></ul>
+<p>Above this frequency the device works on harmonics: measuring is still possible but less accurate.</p>
+<h3 id="c12s11">IF spectrum (DSP)</h3>
+<p>Diagnostic screen: it shows the spectrum of both channels received by the measuring board.</p>
+<ul><li>The top row changes the measuring frequency (-500k to +500k).</li>
+<li>The Mag lines give the level and frequency of the peak of each channel (red and green).</li>
+</ul>
+<p>A clean peak around 10 kHz on both channels means normal operation.</p>
+</section>
+<section id="c13"><h2>13 · Computer and network</h2>
+<p class="note">The local API has no password. Anyone with access can control the generator and PTT. Use a trusted network only. Never forward the ports to the Internet.</p>
+<h3 id="c13s1">USB and NanoVNA-Saver</h3>
+<ol><li>Return to the main menu. Plug a data cable into USB FS (CN13). Close any other program using that port.</li>
+<li>In NanoVNA-Saver select the new serial port (COM on Windows, usbmodem on Mac or ttyACM on Linux). Connect and run a sweep within the instrument band. Check for a reflection trace.</li></ol>
+<p>USB accepts any baud rate. AA-600 and NanoVNA commands also work over TCP port 5025. Use one client at a time. No bridge script is needed for direct USB.</p>
+<h3 id="c13s2">Desktop application</h3>
+<ol><li>Download the separate mini1300-app package listed in chapter 16. Unzip it. With Python 3 installed, open a terminal in the extracted folder and run the command below.<pre>python3 mini1300_app.py</pre>
+</li><li>Keep the terminal open. The browser uses localhost on port 8130. English is the default. Select French or another installed language at the top right.</li>
+<li>Plug Ethernet into your router. Wait for DHCP to assign an address. In <b>Connection</b> choose <b>Network</b> and use mini1300.local or the address on the menu. Click <b>Connect</b>. <b>Screen</b> shows the display and a click acts as a touch.</li>
+<li>For USB on macOS or Linux choose USB then <b>Refresh</b>, select the port and click <b>Connect</b>. This gives sweep, single measurement and generator control. Stop audio, PTT and generator before <b>Disconnect</b>. Ctrl+C stops the program.</li></ol>
+<p>In <b>Sweep</b> choose the range and point count. Run a sweep, then export <b>CSV</b> or <b>Touchstone .s1p</b>. <b>Measurement</b> reads a single point. Use <b>?</b> for help on the active tab.</p>
+<h3 id="c13s3">RF Diagnostics</h3>
+<ol><li>Use Ethernet. Leave a known load in place. In <b>RF Diagnostics</b> measure noise with RF off. Compare the effective level (RMS) and peaks on the current and voltage channels.</li>
+<li>With RF on, compare raw and corrected impedance at the same frequency. Save a <b>CSV</b> table before changing the setup. Repeat after changing just one connection.</li></ol>
+<h3 id="c13s4">HTTP and JSON</h3>
+<p>Send one GET request at a time on port 80. Use Hz. Most replies are structured text (JSON). Keep the main menu open for measurements. A 503 reply means the instrument is busy or unavailable.</p>
+<table class="api"><tbody><tr><td><code>/api/info</code><code>/api/cal</code></td><td>Instrument and calibration status.</td></tr>
+<tr><td><code>/api/measure?f=27100000</code></td><td>Resistance R and reactance X at 27.1 MHz.</td></tr>
+<tr><td><code>/api/sweep?f1=26900000&amp;f2=27400000&amp;n=101</code></td><td>Frequency, R and X. Maximum 801 points.</td></tr>
+<tr><td><code>/api/rf?f=7100000&amp;mode=off</code></td><td>Noise. Change off to on for impedance and correction flags.</td></tr>
+<tr><td><code>/api/gen?f=0</code></td><td>Stop the generator. A non-zero frequency starts it.</td></tr>
+<tr><td><code>/api/config?cable=0&amp;nscans=3</code></td><td>Updates cable length (0–3000 cm) and scans (1, 3, 5, 7, 9, 11 or 15).</td></tr>
+<tr><td><code>/api/oslfile?n=0&amp;off=0</code></td><td>Read a block. Files A–P use 0–15. Hardware uses 16–18. Offset in bytes.</td></tr>
+<tr><td><code>/api/screen</code><code>/api/touch?x=10&amp;y=10&amp;ms=150</code></td><td>Compressed RGB565 image or simulated touch in pixels and milliseconds.</td></tr></tbody></table>
+<h3 id="c13s5">Audio / PTT</h3>
+<p>Use <code>/api/audio?on=1</code> to start and <code>/api/audio?on=0</code> to stop. UDP port 5026 carries mono 16-bit audio at 16 kHz. From the main menu it works both ways. In <b>Audio DSP</b> only the filtered output is sent. Stop audio before measuring.</p>
+<p class="note">For authorised transmission only, <code>/api/ptt?on=1&amp;ms=2000</code> keys PB4 for two seconds. Renew before timeout to hold it. Release with <code>/api/ptt?on=0</code> and check that the radio returns to receive.</p>
+</section>
+<section id="c14"><h2>14 · Updates and recovery</h2>
+<p class="note">This manual describes firmware 2.4.7.</p>
+<p>Open <b>Settings</b> &gt; <b>Update</b> with Ethernet connected.</p>
+<h3 id="c14s1">Update from GitHub</h3>
+<p>Downloads the latest help pages, pictures, languages and root certificates from the project on GitHub, and tells you when a new firmware is out.</p>
+<ul><li><b>Check now</b>: connects to GitHub (Ethernet needed), installs what is new on the SD card. <b>Stop</b> interrupts it.</li>
+<li><b>Firmware</b>: an orange dot at the top right of the main menu means a newer firmware is available. Touch it to open this screen. <b>How to install</b> shows the address of the web flasher and a QR code to scan with a phone. The firmware is installed from a computer.</li>
+<li>The box: checks and installs automatically when Ethernet is connected, then once a day. Touching the screen pauses it.</li>
+</ul>
+<h4>Where the files go</h4>
+<ul><li>/HELP/&lt;language&gt;/ : help pages and pictures. New languages appear by themselves in <b>Settings</b> &gt; <b>Help</b>.</li>
+<li>/UPDATE/ : root certificates (ROOTS.PEM) and the update state.</li></ul>
+<p>Your settings and calibrations (/aa) are never touched.</p>
+<h4>Safety</h4>
+<p>The connection is encrypted (HTTPS) and the server certificate is checked. Each file is checked (size and SHA-256) before it replaces the old one.</p>
+<p>Manuals listed for download go in /MANUAL. When the installed firmware is newer than the published one, existing help and manuals are preserved. Missing files may still come from the older release. Check their version.</p>
+<h3 id="c14s2">Web flasher</h3>
+<ol><li>Save the calibrations and copy /aa to the computer. Keep the charger connected. Connect the ST-Link mini-USB port with a data cable.</li>
+<li>Open the web flasher in Chrome or Edge on the computer (chapter 16). Select the probe. Keep the original flash backup. Choose the intended version and start <b>Flash</b>.</li>
+<li>Wait for verification before disconnecting. Restart and check the version in <b>Info</b>. Test a known load before use.</li></ol>
+<h3 id="c14s3">Command line with pyOCD</h3>
+<ol><li>Use the same wiring. In a folder with the published binary, save the 1 MiB flash first. Use a fresh backup name. Stop if the read fails.<pre>pyocd cmd -t stm32f746nghx -c "savemem 0x08000000 1048576 backup.bin"</pre>
+</li><li>Check the backup size (1 048 576 bytes). To install the published release use the following command.<pre>pyocd flash -t stm32f746nghx --base-address 0x08000000 mini1300-2.4.7.bin</pre>
+</li></ol>
+<p>To go back, replace the binary name with your verified backup from this instrument. The web flasher also offers 1.05 and 1.0A. Restore the matching card files. Verify calibration again.</p></section>
+<section id="c15"><h2>15 · Limits and troubleshooting</h2>
+<h4>What the analyser does well, and less well</h4><p>Use HF and VHF sweeps to compare antenna settings and locate dips. Above the direct output limit the generator uses harmonics. Expect less accuracy and possible steps at the orange marks. S21 compares gain or loss against a through connection. It does not measure absolute power. The square-wave generator produces harmonics, so filter its output before testing a sensitive receiver.</p><table><thead><tr><th>Message on screen</th><th>What to do</th></tr></thead><tbody><tr><td><b>Device not calibrated</b></td><td>Use <b>Go calibrate</b>. Check OSL before trusting a measurement.</td></tr>
+<tr><td><b>Not calibrated</b></td><td>Open the indicated tile in <b>Calibration</b>. Check the card if the state persists.</td></tr>
+<tr><td><b>other band</b> • <b>other HW</b></td><td>Repeat OSL. After a band limit change repeat the full calibration.</td></tr>
+<tr><td><b>No clear dip</b></td><td>Check the connector and sweep a wider range. Do not cut the antenna yet.</td></tr>
+<tr><td><b>S21 calibration required</b></td><td>Join the two measurement ports and run the through calibration without the attenuator.</td></tr>
+<tr><td><b>Nothing measured yet</b></td><td>Enable a band and wait for the stars before <b>Save check</b>.</td></tr>
+<tr><td><b>No signal found</b></td><td>Check the range and antenna. Try <b>Self-test</b> with <b>All HF</b>.</td></tr>
+<tr><td><b>Frequency not calibrated</b></td><td>Zero trim triggers the reminder once per start. <b>Go calibrate</b> opens the adjustment. <b>OK, got it</b> continues.</td></tr>
+<tr><td><b>Too far for a crystal error:</b></td><td>Check the exact reference channel and crystal setting.</td></tr>
+<tr><td><b>Far end looks shorted: open it</b></td><td><b>Disconnect</b> the termination and repeat <b>Line Z0</b>.</td></tr>
+<tr><td><b>Values moved after reconnecting: check the connector, Redo all.</b></td><td>Inspect the load contact and repeat all three scans.</td></tr>
+<tr><td><b>Backup failed</b></td><td>Check free space and card access. At 99 backups archive older copies on the computer.</td></tr>
+<tr><td><b>Help is not installed</b></td><td>Check the language folder and INDEX.TXT at the correct depth.</td></tr>
+<tr><td><b>no cable</b> • <b>DHCP...</b></td><td>Check the Ethernet cable and the router’s DHCP service.</td></tr></tbody></table><h4>Other symptoms</h4><table><thead><tr><th>Symptom</th><th>What to do</th></tr></thead><tbody><tr><td>Odd readings</td><td>Check a known 50 Ω load. Verify the OSL file, cable length and adapters.</td></tr><tr><td>503</td><td>Stop network audio and return to the main menu. Retry one request at a time.</td></tr><tr><td>Silent serial port</td><td>Reconnect a data cable to USB FS. Close other clients and select the port again.</td></tr><tr><td>Frozen screen</td><td>Wait for any file transfer to finish. If still frozen, press the board’s RESET button. Unsaved changes may be lost.</td></tr><tr><td>Wrong time</td><td>Check UTC offset and summer rule, then use <b>Set by NTP</b> or set the clock manually. If the time is lost every time you switch off, see <a href="#c15s1">Replacing the clock battery</a>.</td></tr><tr><td>Battery hidden or inaccurate</td><td>Check <b>Show battery voltage</b> and the full and empty thresholds. Use <b>Set as full</b> only after charging fully.</td></tr><tr><td><b>Find Freq.</b> shows a consistent offset</td><td>Check two known carriers after warm-up. Repeat frequency calibration if the shift persists.</td></tr></tbody></table>
+<h3 id="c15s1">Replacing the clock battery</h3>
+<p>Replace the battery if the date or time is lost after switching off, even after setting it by NTP. With a version before 2.4.7, update the firmware first: the clock chip can stay stopped even with a new battery.</p>
+<div class="pair pile"><figure><img src="img-2.4.7/battery.jpg" alt="Clock battery B1 on the RF board." /><figcaption>Clock battery B1 on the RF board (MS621FE, + side visible).</figcaption></figure><div><p><b>Part</b>: battery B1 on the RF board, Seiko MS621FE, 3 V, rechargeable, with solder tabs. Do not confuse it with button B1 on the processor board.</p><p class="note"><b>Warning.</b> Never fit a non-rechargeable lithium battery (CR…): the board would charge it. Never solder directly on the battery. Do not short-circuit it.</p></div></div>
+<h4>Steps</h4>
+<ol><li>Switch the analyser off. Unplug USB, Ethernet and the antenna, then the main battery.</li>
+<li>Open the case and free the RF board. Take a photo of the battery, its direction and the path of the grey audio cable.</li>
+<li>Find the + side. Unsolder the two tabs without pulling on the pads.</li>
+<li>Solder the new battery the same way round, by its tabs, with little heat.</li>
+<li>Check that there is no short circuit. Refit the board and put the audio cable back as before.</li>
+<li>Reconnect the main battery and switch on. Open <b>Settings</b> &gt; <b>Date/Time</b>, then touch <b>Set by NTP</b> (Ethernet connected) or <b>Set manually</b>.</li>
+<li>Leave the analyser on for a few hours to charge the battery.</li></ol>
+<h4>Check</h4>
+<p>Remove all power for 10 minutes, including USB and ST-Link. Leave Ethernet unplugged, then switch on: the time must be right. If it is lost, measure the voltage of B1 and check the solder joints.</p></section>
+<section id="c16"><h2>16 · What’s new and references</h2>
+<table><thead><tr><th>Version</th><th>Changes</th></tr></thead><tbody><tr><td>2.0</td><td><ul><li>Control measurements over Ethernet. <a href="#c13">§ 13</a></li><li>Listen and key the radio remotely. <a href="#c13">§ 13</a></li></ul></td></tr>
+<tr><td>2.1</td><td><ul><li>The display refreshes without flicker. <a href="#c1">§ 1</a></li><li>Small reactance values near resonance are more reliable. <a href="#c4">§ 4</a></li></ul></td></tr>
+<tr><td>2.2</td><td><ul><li>Read electrical length in degrees. <a href="#c5">§ 5</a></li><li>Measure the impedance of an open cable. <a href="#c5">§ 5</a></li></ul></td></tr>
+<tr><td>2.2-1</td><td><ul><li>The clock can use network time and the I2C bus recovers automatically. <a href="#c11">§ 11</a></li><li>Follow guided OSL checks and recover the previous bridge correction. <a href="#c12">§ 12</a></li><li>Listen to filtered audio remotely. <a href="#c8">§ 8</a></li></ul></td></tr>
+<tr><td>2.2-2</td><td><ul><li>The analyser checks the load value and blocks invalid hardware results. <a href="#c12">§ 12</a></li><li>The clock retries failed updates and changes date at midnight. <a href="#c11">§ 11</a></li></ul></td></tr>
+<tr><td>2.3</td><td><ul><li>Colours identify button functions on the common bar. <a href="#c3">§ 3</a></li><li>Open help in your language from the measurement screen. <a href="#c3">§ 3</a></li></ul></td></tr>
+<tr><td>2.4.0</td><td><ul><li>Download help securely and check for firmware releases. <a href="#c14">§ 14</a></li><li>Cable fault traces use a revised step response. <a href="#c5">§ 5</a></li><li>Crystal resonance estimates are finer. <a href="#c7">§ 7</a></li><li>Averaging rejects unusual readings and settings are easier to inspect. <a href="#c11">§ 11</a></li><li>Copy files through the revised transfer screen. <a href="#c10">§ 10</a></li></ul></td></tr>
+<tr><td>2.4.1</td><td><ul><li>Check calibration status before measuring. <a href="#c12">§ 12</a></li><li>Scan a QR code to find the web flasher. <a href="#c14">§ 14</a></li></ul></td></tr>
+<tr><td>2.4.2</td><td><ul><li>The cursor finds the lowest SWR and tuning suggests how much wire to add or remove. <a href="#c4">§ 4</a></li><li>Correct displayed gain for an external attenuator. <a href="#c6">§ 6</a></li><li>Name your calibration files. <a href="#c12">§ 12</a></li><li>Record the board revision and save a report. <a href="#c11">§ 11</a></li><li>Use direct USB serial control and network RF diagnostics. <a href="#c13">§ 13</a></li></ul></td></tr>
+<tr><td>2.4.3</td><td><ul><li>Tuning withholds advice without a clear dip. <a href="#c4">§ 4</a></li><li>S21 retains frequencies above 100 MHz and flags missing calibration. <a href="#c6">§ 6</a></li><li>Backups are checked before restoration. <a href="#c12">§ 12</a></li></ul></td></tr>
+<tr><td>2.4.4</td><td><ul><li>Everyday settings fit on three pages. <a href="#c11">§ 11</a></li><li>Expert controls move into calibration. Clone boards use a 50 Ω load. <a href="#c12">§ 12</a></li><li>A drawing identifies the USB sockets. <a href="#c10">§ 10</a></li></ul></td></tr>
+<tr><td>2.4.5</td><td><ul><li>Compare traces, read bandwidth and Q, and spot harmonic changes. <a href="#c4">§ 4</a></li><li>Rate bands by stars and choose the direction of the tuning tone. <a href="#c4">§ 4</a></li><li>Measure cable velocity and check a cut stub. <a href="#c5">§ 5</a></li><li>Identify standards and check warm-up and calibration warnings. <a href="#c12">§ 12</a></li></ul></td></tr>
+<tr><td>2.4.6</td><td><ul><li>Create band sets and compare saved checks. <a href="#c4">§ 4</a></li><li>Search a range or set and inspect the spectrum. <a href="#c7">§ 7</a></li><li>Correct the crystal using a known carrier. <a href="#c12">§ 12</a></li><li>Read network, time and battery status together. <a href="#c3">§ 3</a></li><li>Automatic updates keep the help of a firmware newer than the published one. <a href="#c14">§ 14</a></li></ul></td></tr>
+<tr><td>2.4.7</td><td><ul><li>The clock restarts at power-on after its battery lost all power. <a href="#c11">§ 11</a> and <a href="#c15s1">§ 15</a></li></ul></td></tr></tbody></table><h3 id="c16s1">References</h3>
+<pre>https://github.com/thomz0r/mini1300-firmware/releases
+https://thomz0r.github.io/mini1300-firmware/flasher/
+https://github.com/thomz0r/mini1300-app</pre>
+<p>EU1KY AA v3 · DH1AKF · KD8CEC · TomZ edition · GPL v3</p></section></body></html>
