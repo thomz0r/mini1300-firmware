@@ -93,6 +93,15 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:6px 16px 26px}
   <details class="changes">
     <summary class="top">What's new, version by version</summary>
     <details open>
+      <summary>2.4.7 <span>Clock fix: the time is kept after power-off</span></summary>
+      <ul>
+        <li>Up to 2.4.6, the clock could lose its time every time the analyser was switched off. I noticed it after changing the clock battery.</li>
+        <li>When the battery runs flat or is replaced, the clock chip stops. The firmware then thought there was no clock chip and never started it again, even after setting the time by hand or by NTP.</li>
+        <li>2.4.7 restarts the chip at power-on. After updating, set the time once (by hand or NTP) and it is kept, as long as the clock battery is good.</li>
+        <li>The manuals (English and French) are updated, with photos of the battery change and a glossary. The Calibration help picture is updated too.</li>
+      </ul>
+    </details>
+    <details>
       <summary>2.4.6 <span>Multi SWR band sets, Find Freq. redone, frequency calibration</span></summary>
       <ul>
         <li>Multi SWR: 8 ready-made band sets (HAM HF, LF, VHF-UHF, CB, PMR / LPD, LoRa / ISM, marine and air, broadcast) and up to 10 sets of your own.</li>
@@ -273,10 +282,10 @@ import * as libstlink from './webstlink/lib/package.js';
 
 // Firmwares proposés : fichier, empreinte attendue, sources (GPL v3)
 const FIRMWARES = [
-  {id:'2.4.6', file:'mini1300-2.4.6.bin', name:'2.4.6', by:'TomZ', tested:true,
-   sha:'7d5ef022ac8f23f4964d030aacdda644bb8d5ad33cd8f9cae687c1a36fa5591b',
-   desc:'Latest. Recommended for every Mini1300. Your settings and calibration are kept.',
-   src:'https://github.com/thomz0r/mini1300-firmware/releases/tag/v2.4.6'},
+  {id:'2.4.7', file:'mini1300-2.4.7.bin', name:'2.4.7', by:'TomZ', tested:true,
+   sha:'520e6be66adc4deb891f5d8f6030dcb0549a5cbd0ffe635ae927223ed3022174',
+   desc:'Latest. Clock fix: the time is kept after power-off. Recommended for every Mini1300. Your settings and calibration are kept.',
+   src:'https://github.com/thomz0r/mini1300-firmware/releases/tag/v2.4.7'},
   {id:'1.05', file:'eu1ky-1.05.bin', name:'1.05', by:'EU1KY', tested:true,
    sha:'52231ca6c6e12d660878c51850e0e89e01a2a1620a01fe8423d9700a4352870f',
    desc:'Official EU1KY firmware (DH1AKF/KD8CEC base), latest upstream version. NanoVNA protocol, Bluetooth, no network. Choose it to compare with the upstream line.',
