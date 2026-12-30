@@ -24,12 +24,11 @@ L = {
                chk4='    ne doivent pas bouger',
                hw=['Cavalier', 'Scan', 'Plausible ?', 'Save', 'Retirer le', 'cavalier'], hwnote='puis refaites l’étalonnage OSL au bout du câble',
                hwno='non : Discard, rien ne change', hwmode='mode HW', hwmode2='posé',
-               cal_h=['Étalonnage', 'Quand', 'À brancher'],
-               cal_r=[('OSL', 'nouveau câble ou adaptateur', 'court, ouvert, charge'),
-                      ('|S21| Gain', 'une fois, après un HW', 'câble ANT - VNA'),
-                      ('HW', 'carte neuve ou réparée', 'cavalier HW'),
-                      ('Fréquence', 'une fois, ou si Find Freq. décale', 'talkie, sans câble'),
-                      ('Oscillator Test', 'nouveau Si5351', 'rien')]),
+               cal_t=[('OSL Calibration', 'nouveau câble ou adaptateur', 'court-circuit, ouvert, charge'),
+                      ('|S21| Gain Calibration', 'une fois, ou après un étalonnage HW', 'câble court de VNA à ANT'),
+                      ('Frequency calibration', 'une fois, ou si Find Freq. décale', 'talkie PMR446, sans câble'),
+                      ('Calibration files', 'un fichier par câble, A à P', 'nommer, choisir, copier')],
+               cal_x='Expert... : étalonnage HW et test du Si5351, carte neuve ou réparée'),
     'EN': dict(analyser='Mini1300', cable='test cable', short='short', load='50 ohm load',
                open='open', step='1, 2, 3: one standard at a time at the cable end',
                dut='device under test', dut2='filter, attenuator...', fault='fault', dist='distance',
@@ -41,12 +40,11 @@ L = {
                chk4='    must not move',
                hw=['Jumper', 'Scan', 'Plausible?', 'Save', 'Remove the', 'jumper'], hwnote='then redo the OSL calibration at the cable end',
                hwno='no: Discard, nothing changes', hwmode='HW mode', hwmode2='set',
-               cal_h=['Calibration', 'When', 'Connect'],
-               cal_r=[('OSL', 'new cable or adapter', 'short, open, load'),
-                      ('|S21| Gain', 'once, after a HW one', 'cable ANT - VNA'),
-                      ('HW', 'new or repaired board', 'HW jumper'),
-                      ('Frequency', 'once, or if Find Freq. is off', 'PMR446 talkie on air'),
-                      ('Oscillator Test', 'new Si5351', 'nothing')]),
+               cal_t=[('OSL Calibration', 'new cable or adapter', 'short, open, load'),
+                      ('|S21| Gain Calibration', 'once, or after a HW calibration', 'short cable from VNA to ANT'),
+                      ('Frequency calibration', 'once, or if Find Freq. is off', 'PMR446 talkie, no cable'),
+                      ('Calibration files', 'one file per cable, A to P', 'name, choose, back up')],
+               cal_x='Expert...: HW calibration and Si5351 test, new or repaired board'),
 }
 
 def font(sz):
@@ -210,16 +208,17 @@ def hwcal(t):
     return im
 
 def calib(t):
+    #same places and colours as the four tiles of the Calibration menu
     im, d = new(460, 146) #148 max, else the help puts it alone on page 2
-    xs = [8, 136, 330]
-    for x, h in zip(xs, t['cal_h']):
-        label(d, x, 6, h, ACC, 13)
-    d.line((8, 26, 452, 26), fill=GRID)
-    for i, (a, b, c) in enumerate(t['cal_r']):
-        y = 32 + i * 22
-        label(d, xs[0], y, a, TXT, 14)
-        label(d, xs[1], y + 1, b, LINE, 13)
-        label(d, xs[2], y + 1, c, LINE, 13)
+    cols = [(56, 142, 60), (56, 142, 60), (56, 142, 60), (0, 121, 107)]
+    for i, (a, b, c) in enumerate(t['cal_t']):
+        x = 4 + (i % 2) * 228; y = 2 + (i // 2) * 62
+        d.rounded_rectangle((x, y, x + 223, y + 59), 6, fill=CARD, outline=GRID, width=1)
+        d.rounded_rectangle((x, y, x + 223, y + 20), 6, fill=cols[i])
+        label(d, x + 8, y + 1, a, TXT, 14)
+        label(d, x + 8, y + 22, b, LINE, 13)
+        label(d, x + 8, y + 39, c, ACC, 13)
+    label(d, 8, 126, t['cal_x'], WARN, 13)
     return im
 
 def sdcard(t, lang):
